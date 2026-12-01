@@ -22,7 +22,7 @@ jobs:
         run: bash scripts/validate-plugins.sh
 
       - name: Lint skills against the Agent Skills spec (skillcheck)
-        uses: Sagargupta16/skillcheck@eb63707efd6d6cd39052221b3913f01cd876c13b # v0.2.5
+        uses: Sagargupta16/skillcheck@10fe9ca8a48eb76bf7a830cfbce3b90bfc182e43 # v0.2.10
         with:
           path: plugins/
           fail-on: error
