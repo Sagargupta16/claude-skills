@@ -3,7 +3,7 @@
 # Use this to find the right plugin, skill, command, agent, or hook.
 #
 # Format: keyword -> file path (relative to repo root)
-# Updated: 2026-11-13 | Version: 5.10.3
+# Updated: 2026-12-29 | Version: 5.11.0
 
 stats:
   plugins: 16
@@ -39,6 +39,7 @@ external_plugins:
   orrery: github:Sagargupta16/orrery
   foreman: github:Sagargupta16/foreman
   zoetrope: github:Sagargupta16/zoetrope
+  farrier: github:Sagargupta16/farrier
 
 # Skill files: keyword -> SKILL.md path
 skills:

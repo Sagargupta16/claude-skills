@@ -55,6 +55,9 @@ Apply to any project regardless of stack.
 # End-of-session review (capture corrections, preferences, decisions)
 /plugin install starter-session-audit@sagar-dev-skills
 
+# Repair of an aged setup (CLAUDE.md, rules, skills, agents, memory), with tests and undo
+/plugin install farrier@sagar-dev-skills
+
 # Python clean code (Boy Scout Rule + Robert Martin's rule catalog)
 /plugin install clean-code@sagar-dev-skills
 

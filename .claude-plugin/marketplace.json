@@ -5,8 +5,8 @@
     "email": "sg85207@gmail.com"
   },
   "metadata": {
-    "description": "Focused Claude Code plugins covering everyday dev workflow, git, OSS contributions, Docker, dependency audits, repo hygiene, refactoring, FARM stack, context management, diff explanation, debug triage, Renovate triage, session audit, Python clean code, animation/motion, animated SVG design (svg-forge), architecture diagrams (orrery), short videos made from code (zoetrope) and task splitting with a model picked per subtask (foreman), each from its own repo. Opinionated, battle-tested across 60+ repos.",
-    "version": "5.10.3",
+    "description": "Focused Claude Code plugins covering everyday dev workflow, git, OSS contributions, Docker, dependency audits, repo hygiene, refactoring, FARM stack, context management, diff explanation, debug triage, Renovate triage, session audit, Python clean code, animation/motion, animated SVG design (svg-forge), architecture diagrams (orrery), short videos made from code (zoetrope), task splitting with a model picked per subtask (foreman) and repair of an aged Claude Code setup (farrier), each from its own repo. Opinionated, battle-tested across 60+ repos.",
+    "version": "5.11.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -393,6 +393,28 @@
         "storyboard"
       ],
       "category": "frontend"
+    },
+    {
+      "name": "farrier",
+      "source": {
+        "source": "github",
+        "repo": "Sagargupta16/farrier"
+      },
+      "description": "Repairs a Claude Code setup that has aged: finds dead paths, contradictions, stale facts and overgrown text in CLAUDE.md, AGENTS.md, rules, skills, agents and memory notes, fixes working copies, has a second reader compare them, tests old against new with your own prompts in isolated sessions, and goes live only after your yes, with one command to undo it. Skill fix; agent checker. Needs Python 3.9+; the test sessions run on your own login. Lives in its own repo.",
+      "version": "0.1.1",
+      "author": {
+        "name": "Sagar Gupta"
+      },
+      "license": "MIT",
+      "keywords": [
+        "claude-md",
+        "agents-md",
+        "skills",
+        "audit",
+        "repair",
+        "undo"
+      ],
+      "category": "maintenance"
     }
   ]
 }
