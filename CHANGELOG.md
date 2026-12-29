@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.11.0] - 2026-12-29
+
+### Added
+
+- **`farrier`, repairs for a Claude Code setup that has aged.** It finds dead paths, contradictions, stale facts and overgrown text in `CLAUDE.md`, `AGENTS.md`, rules, skills, agents and memory notes, repairs working copies and has a second reader compare them. Then it tests old against new with your own prompts, goes live only after your yes, and puts every file back with one command if you want it undone. One skill and one agent. It lives in [Sagargupta16/farrier](https://github.com/Sagargupta16/farrier) and is listed at 0.1.1 with a github source, so `/plugin install farrier@sagar-dev-skills` fetches it from that repo. README table and install line, `reference.yaml`, the settings template, the recommended stack and the `how-it-works` diagram follow.
+
 ## [5.10.3] - 2026-11-13
 
 ### Changed
