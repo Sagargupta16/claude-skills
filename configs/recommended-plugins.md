@@ -58,6 +58,9 @@ Apply to any project regardless of stack.
 # Repair of an aged setup (CLAUDE.md, rules, skills, agents, memory), with tests and undo
 /plugin install farrier@sagar-dev-skills
 
+# How far each ask is, above the prompt: steps done, time spent, time left as a range
+/plugin install tidemark@sagar-dev-skills
+
 # Python clean code (Boy Scout Rule + Robert Martin's rule catalog)
 /plugin install clean-code@sagar-dev-skills
 

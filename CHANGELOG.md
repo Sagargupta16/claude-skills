@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.12.0] - 2026-12-31
+
+### Added
+
+- **`tidemark`, how far each ask is, right above the prompt.** One row per ask shows the steps finished of the steps planned, the time spent, and the time left as a range that learns from your own past asks. Asks waiting in line and background agents show too, and an open question or permission stops the clock. One hooks module and one help skill, for the terminal and the Code tab of the Desktop app. It lives in [Sagargupta16/tidemark](https://github.com/Sagargupta16/tidemark) and is listed at 0.1.0 with a github source, so `/plugin install tidemark@sagar-dev-skills` fetches it from that repo. README table and install line, `reference.yaml`, the settings template, the recommended stack and the `how-it-works` diagram follow.
+
 ## [5.11.0] - 2026-12-29
 
 ### Added

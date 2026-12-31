@@ -5,8 +5,8 @@
     "email": "sg85207@gmail.com"
   },
   "metadata": {
-    "description": "Focused Claude Code plugins covering everyday dev workflow, git, OSS contributions, Docker, dependency audits, repo hygiene, refactoring, FARM stack, context management, diff explanation, debug triage, Renovate triage, session audit, Python clean code, animation/motion, animated SVG design (svg-forge), architecture diagrams (orrery), short videos made from code (zoetrope), task splitting with a model picked per subtask (foreman) and repair of an aged Claude Code setup (farrier), each from its own repo. Opinionated, battle-tested across 60+ repos.",
-    "version": "5.11.0",
+    "description": "Focused Claude Code plugins covering everyday dev workflow, git, OSS contributions, Docker, dependency audits, repo hygiene, refactoring, FARM stack, context management, diff explanation, debug triage, Renovate triage, session audit, Python clean code, animation/motion, animated SVG design (svg-forge), architecture diagrams (orrery), short videos made from code (zoetrope), task splitting with a model picked per subtask (foreman), repair of an aged Claude Code setup (farrier) and a live view of how far each ask is (tidemark), each from its own repo. Opinionated, battle-tested across 60+ repos.",
+    "version": "5.12.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -415,6 +415,27 @@
         "undo"
       ],
       "category": "maintenance"
+    },
+    {
+      "name": "tidemark",
+      "source": {
+        "source": "github",
+        "repo": "Sagargupta16/tidemark"
+      },
+      "description": "Shows how far each ask is in a small box above the prompt: steps finished of steps planned, the time spent, and the time left as a range that learns from your own past asks. Asks waiting in line and background agents show too, and an open question or permission stops the clock. One hooks module that brings the box and the tool Claude reports its steps with; skill help. For the terminal and the Code tab of the Desktop app, Claude Code 2.1.337 or later. Lives in its own repo.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sagar Gupta"
+      },
+      "license": "MIT",
+      "keywords": [
+        "progress",
+        "progress-bar",
+        "eta",
+        "time-left",
+        "steps"
+      ],
+      "category": "workflow"
     }
   ]
 }

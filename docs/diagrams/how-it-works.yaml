@@ -29,7 +29,7 @@ nodes:
   external:
     icon: github:repo
     label: External plugin repos
-    note: svg-forge, orrery, foreman, zoetrope, farrier
+    note: svg-forge, orrery, foreman, zoetrope, farrier, tidemark
     in: github
     evidence:
       - .claude-plugin/marketplace.json:308#svg-forge
@@ -37,6 +37,7 @@ nodes:
       - .claude-plugin/marketplace.json:354#foreman
       - .claude-plugin/marketplace.json:376#zoetrope
       - .claude-plugin/marketplace.json:398#farrier
+      - .claude-plugin/marketplace.json:420#tidemark
   claude:
     icon: logos:claude-code
     label: Claude Code
