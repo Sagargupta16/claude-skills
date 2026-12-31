@@ -147,7 +147,6 @@ tooling:
   hook-demo: scripts/demo.sh
   release-notes: scripts/release-notes.sh
   readme-pictures: scripts/build_pictures.py
-  readme-pictures: scripts/build_pictures.py
   release-workflow: .github/workflows/release.yml
 
 # Categories for navigation (mirrors marketplace.json `category` per plugin)

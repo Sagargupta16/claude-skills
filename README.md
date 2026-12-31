@@ -20,7 +20,7 @@ A plugin marketplace for Claude Code. Install only the plugins you want: hooks t
 claude plugin install dev-rules --marketplace Sagargupta16/claude-skills
 ```
 
-Then start a new session. From now on `dev-rules` blocks a `git push --force` to `main` and a commit that stages an API key, and warns about a commit made directly on `main`. Its hooks need `jq` on your PATH.
+Then start a new session. From now on, in the commands Claude runs with its Bash tool, `dev-rules` blocks a `git push --force` to `main` and a `git commit` with an already staged API key in a format it knows, and warns about a commit made directly on `main`. A `git add` in the same command as the commit is not scanned. Its hooks need `jq` on your PATH.
 
 **[How it works](#how-it-works)** | **[Find your plugin](#plugins)** | **[Install](#installation)** | **[Other agents](#other-agents)** | **[The hooks, tested](#tested-guardrail-hooks)**
 
@@ -81,8 +81,8 @@ Find what you want to do, and put that name in the install command. A name with 
 
 | You want to | Plugin | It starts when |
 |---|---|---|
-| Stop a leaked key or a force push to `main` | [**dev-rules**](plugins/dev-rules) | Claude runs `git commit` or `git push` |
-| Commit, test, review and open pull requests by command | [**dev-workflow**](plugins/dev-workflow) | you type `/dev-workflow:commit`, `:test`, `:review`, `:pr` |
+| Stop a leaked key or a force push to `main` | [**dev-rules**](plugins/dev-rules) | Claude runs `git commit` or `git push`; its format hook runs after Claude writes a file |
+| Commit, test, review and open pull requests by command | [**dev-workflow**](plugins/dev-workflow) | you type `/dev-workflow:commit`, `:test`, `:review`, `:pr`; its message check runs after `git commit` |
 | Get the cause, the fix and a test for an error | [**debug-triage**](plugins/debug-triage) | you paste the error |
 | Know what a pull request does before you read it | [**diff-explain**](plugins/diff-explain) | you ask what it does |
 | Get through a rebase or a merge conflict | [**git-advanced**](plugins/git-advanced) | you ask, or type `/git-advanced:resolve-conflict` |
@@ -93,7 +93,7 @@ Find what you want to do, and put that name in the install command. A name with 
 | Add, check or fix animation on a page | [**motion**](plugins/motion) | you ask, or type `/motion:motion audit` |
 | Find vulnerable, outdated or unused dependencies | [**deps-audit**](plugins/deps-audit) | you ask, or type `/deps-audit:audit-deps` |
 | Sort a pile of Renovate pull requests | [**renovate-triage**](plugins/renovate-triage) | you type `/renovate-triage`, only then |
-| Contribute to a repo that is not yours | [**oss-contrib**](plugins/oss-contrib) | you ask, or type `/oss-contrib:sync-upstream`, `:prep-pr` |
+| Contribute to a repo that is not yours | [**oss-contrib**](plugins/oss-contrib) | you ask, or type `/oss-contrib:sync-upstream`, `:prep-pr`; its sync check runs before `gh pr create` |
 | Get a repo ready to be public | [**repo-polish**](plugins/repo-polish) | you ask, or type `/repo-polish:polish-repo` |
 | Know when to compact, clear or rewind | [**context-management**](plugins/context-management) | you ask, or type `/context-management:manage-context` |
 | Save what you told Claude in this session | [**starter-session-audit**](plugins/starter-session-audit) | you type `/starter-session-audit`, only then |
