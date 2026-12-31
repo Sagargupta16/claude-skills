@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.12.1] - 2026-12-31
+
+### Changed
+
+- **tidemark is listed at 0.1.1**, the version its main installs: an ask keeps its row when the Desktop app puts a note of its own in front of your words.
+
 ## [5.12.0] - 2026-12-31
 
 ### Added
