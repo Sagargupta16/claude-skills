@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="497" viewBox="0 0 880 497" role="img" aria-labelledby="how-t how-d">
+<title id="how-t">One marketplace, single plugins, each part at its moment</title>
+<desc id="how-d">The marketplace is added once and lists 22 plugins, 6 of them in repos of their own. Three are picked: dev-workflow, dev-rules, debug-triage. In the session each part runs at its moment. You paste a stack trace: the skill debug-triage runs. You type /dev-workflow:commit: the command /commit runs. You ask: review the changes I made: the agent code-reviewer runs. Claude tries a force push to main: the hook no-force-push runs. The force push is blocked.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#eef2f5}.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.d{fill:#9ba8b2}.a{fill:#60a5fa}.b{font-weight:600}.t{font-size:15px}.s{font-size:12.5px}.n{font-size:12px}.r{font-size:13.5px}.k{font-size:12.5px}</style>
+<rect x="0.5" y="0.5" width="879" height="496" rx="14" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="24" y="20" width="832" height="148" rx="10" fill="#12191d" stroke="rgba(255,255,255,.13)"/>
+<path d="M24 58.5h832" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="t b" x="38" y="44">One marketplace, added once</text>
+<text class="s d" x="842" y="44" text-anchor="end">22 plugins, 6 of them (dashed) in repos of their own</text>
+<rect x="38" y="70" width="117.4" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="161.4" y="70" width="95.8" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="263.2" y="70" width="88" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="357.2" y="70" width="109.6" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="472.8" y="70" width="88" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="566.8" y="70" width="95.2" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="668" y="70" width="95.2" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="38" y="101" width="95.2" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="139.2" y="101" width="102.4" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="247.6" y="101" width="145.6" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="399.2" y="101" width="102.4" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="507.6" y="101" width="117.4" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="631" y="101" width="124" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="38" y="132" width="167.2" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="211.2" y="132" width="88" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="305.2" y="132" width="59.2" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)"/>
+<rect x="370.4" y="132" width="80.8" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)" stroke-dasharray="4 3"/>
+<rect x="457.2" y="132" width="59.2" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)" stroke-dasharray="4 3"/>
+<rect x="522.4" y="132" width="66.4" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)" stroke-dasharray="4 3"/>
+<rect x="594.8" y="132" width="73.6" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)" stroke-dasharray="4 3"/>
+<rect x="674.4" y="132" width="66.4" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)" stroke-dasharray="4 3"/>
+<rect x="746.8" y="132" width="73.6" height="24" rx="6" fill="#0b1012" stroke="rgba(255,255,255,.13)" stroke-dasharray="4 3"/>
+<rect x="24" y="184" width="832" height="293" rx="10" fill="#12191d" stroke="rgba(255,255,255,.13)"/>
+<text class="t b" x="38" y="209">Your session</text>
+<path d="M314 184V477" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M494.6667 184V477" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675.3333 184V477" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 225h832" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 287h832" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 349h832" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 411h832" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="29" y="412" width="822" height="60" rx="6" fill="rgba(96,165,250,.14)" stroke="#60a5fa" stroke-width="1.5"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.0929;0.1143;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><animate attributeName="x" dur="14s" repeatCount="indefinite" keyTimes="0;0.0857;0.0864;0.15;0.1929;0.2286;0.2714;0.3357;0.3786;0.4357;0.4786;0.5357;0.5786;0.6357;0.6786;1" values="29;29;38;38;161.4;161.4;507.6;507.6;29;29;29;29;29;29;29;29" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animate attributeName="y" dur="14s" repeatCount="indefinite" keyTimes="0;0.0857;0.0864;0.15;0.1929;0.2286;0.2714;0.3357;0.3786;0.4357;0.4786;0.5357;0.5786;0.6357;0.6786;1" values="412;412;70;70;70;70;101;101;226;226;288;288;350;350;412;412" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;0 0 1 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><animate attributeName="width" dur="14s" repeatCount="indefinite" keyTimes="0;0.0857;0.0864;0.15;0.1929;0.2286;0.2714;0.3357;0.3786;0.4357;0.4786;0.5357;0.5786;0.6357;0.6786;1" values="822;822;117.4;117.4;95.8;95.8;117.4;117.4;822;822;822;822;822;822;822;822" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animate attributeName="height" dur="14s" repeatCount="indefinite" keyTimes="0;0.0857;0.0864;0.15;0.1929;0.2286;0.2714;0.3357;0.3786;0.4357;0.4786;0.5357;0.5786;0.6357;0.6786;1" values="60;60;24;24;24;24;24;24;60;60;60;60;60;60;60;60" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.3 .7 .2 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/></rect>
+<text class="m n" x="46" y="86">dev-workflow</text>
+<text class="m n" x="169.4" y="86">dev-rules</text>
+<text class="m n d" x="271.2" y="86">farm-stack</text>
+<text class="m n d" x="365.2" y="86">docker-deploy</text>
+<text class="m n d" x="480.8" y="86">deps-audit</text>
+<text class="m n d" x="574.8" y="86">oss-contrib</text>
+<text class="m n d" x="676" y="86">repo-polish</text>
+<text class="m n d" x="46" y="117">refactoring</text>
+<text class="m n d" x="147.2" y="117">git-advanced</text>
+<text class="m n d" x="255.6" y="117">context-management</text>
+<text class="m n d" x="407.2" y="117">diff-explain</text>
+<text class="m n" x="515.6" y="117">debug-triage</text>
+<text class="m n d" x="639" y="117">renovate-triage</text>
+<text class="m n d" x="46" y="148">starter-session-audit</text>
+<text class="m n d" x="219.2" y="148">clean-code</text>
+<text class="m n d" x="313.2" y="148">motion</text>
+<text class="m n d" x="378.4" y="148">svg-forge</text>
+<text class="m n d" x="465.2" y="148">orrery</text>
+<text class="m n d" x="530.4" y="148">foreman</text>
+<text class="m n d" x="602.8" y="148">zoetrope</text>
+<text class="m n d" x="682.4" y="148">farrier</text>
+<text class="m n d" x="754.8" y="148">tidemark</text>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.1143;0.1357;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><path d="M138.4 82l3.6 3.8 7-8" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.1286;0.15;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><animateTransform type="translate" attributeName="transform" dur="14s" repeatCount="indefinite" keyTimes="0;0.0857;0.0864;0.1286;0.1714;1" values="0 0;0 0;-278 -123;-278 -123;0 0;0 0" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n b" x="324" y="209">dev-workflow</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.1929;0.2143;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><path d="M240.2 82l3.6 3.8 7-8" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2071;0.2286;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><animateTransform type="translate" attributeName="transform" dur="14s" repeatCount="indefinite" keyTimes="0;0.0857;0.0864;0.2071;0.25;1" values="0 0;0 0;-335.2667 -123;-335.2667 -123;0 0;0 0" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n b" x="504.6667" y="209">dev-rules</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2714;0.2929;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><path d="M608 113l3.6 3.8 7-8" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2857;0.3071;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><animateTransform type="translate" attributeName="transform" dur="14s" repeatCount="indefinite" keyTimes="0;0.0857;0.0864;0.2857;0.3286;1" values="0 0;0 0;-169.7333 -92;-169.7333 -92;0 0;0 0" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n b" x="685.3333" y="209">debug-triage</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.3786;0.4;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="r b" x="38" y="252">You paste a stack trace</text></g>
+<text class="s d" x="38" y="271">Skill: loads when a request fits</text>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.4786;0.5;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="r b" x="38" y="314">You type /dev-workflow:commit</text></g>
+<text class="s d" x="38" y="333">Command: runs when you type it</text>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.5786;0.6;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="r b" x="38" y="376">You ask: review the changes I made</text></g>
+<text class="s d" x="38" y="395">Agent: gets a job of its own</text>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.6786;0.7;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="r b" x="38" y="438">Claude tries a force push to main</text></g>
+<text class="s d" x="38" y="457">Hook: runs on the tool calls it watches</text>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="324" y="260">dev-workflow</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2286;0.25;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="504.6667" y="260">dev-rules</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.3071;0.3286;0.3786;0.4;1" values="0;0;1;1;0;0" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="685.3333" y="260">debug-triage</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.3786;0.4;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n b a" x="685.3333" y="260">debug-triage</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="324" y="306">/check-pr</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.15;0.1714;0.4786;0.5;1" values="0;0;1;1;0;0" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="396" y="306">/commit</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.4786;0.5;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n b a" x="396" y="306">/commit</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="453.6" y="306">/fix</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="324" y="322">/pr</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="352.8" y="322">/review</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="410.4" y="322">/status</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="324" y="338">/test</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2286;0.25;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n d" x="504.6667" y="322">-</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.3071;0.3286;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n d" x="685.3333" y="322">-</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.15;0.1714;0.5786;0.6;1" values="0;0;1;1;0;0" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="324" y="376">code-reviewer</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.5786;0.6;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n b a" x="324" y="376">code-reviewer</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="324" y="392">debugger</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2286;0.25;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="504.6667" y="384">guardrail-checker</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.3071;0.3286;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n d" x="685.3333" y="384">-</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.15;0.1714;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="324" y="446">auto-format</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2286;0.25;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="504.6667" y="430">branch-guard</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.2286;0.25;0.6786;0.7;1" values="0;0;1;1;0;0" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="504.6667" y="446">no-force-push</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.6786;0.7;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n b a" x="504.6667" y="446">no-force-push</text><path d="M607.2667 438l8 8m0-8l-8 8" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text class="k b" x="621.2667" y="446">blocked</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.2286;0.25;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n" x="504.6667" y="462">secret-guard</text></g>
+<g opacity="1"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.0643;0.0857;0.3071;0.3286;1" values="1;1;0;0;1;1" calcMode="spline" keySplines="0 0 1 1;.3 .7 .2 1;0 0 1 1;.3 .7 .2 1;0 0 1 1"/><text class="m n d" x="685.3333" y="446">-</text></g>
+</svg>

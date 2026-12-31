@@ -2,7 +2,7 @@
 
 > Stacks on the workspace root `CLAUDE.md`, which loads by itself. Only what the code does not show.
 
-A public Claude Code plugin marketplace (`sagar-dev-skills`): plugins of skills, commands, agents and hooks in `plugins/`, plus entries that point at other repos of Sagar's. Markdown, JSON and shell only, no build.
+A public Claude Code plugin marketplace (`sagar-dev-skills`): plugins of skills, commands, agents and hooks in `plugins/`, plus entries that point at other repos of Sagar's. Markdown, JSON and shell, no build.
 
 ## Run and check
 
@@ -13,7 +13,7 @@ bash tests/hooks/run.sh      # --ref <tag> replays it against an older release's
 bash scripts/demo.sh --json | diff -u docs/demo/hooks-demo.json -
 ```
 
-CI (`validate.yml`) runs these and skillcheck. After changing a hook's messages, regenerate the demo transcript and SVGs as `docs/demo/README.md` says.
+CI (`validate.yml`) runs these and skillcheck. After changing a hook's messages, regenerate the demo transcript and SVGs as `docs/demo/README.md` says. `docs/readme/*.svg` are drawn by `python scripts/build_pictures.py` from `marketplace.json`, the plugin folders and that transcript: run it after changing a plugin's parts or the list, never edit the SVGs.
 
 ## Not visible in the code
 
