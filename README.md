@@ -81,11 +81,11 @@ Find what you want to do, and put that name in the install command. A name with 
 
 | You want to | Plugin | It starts when |
 |---|---|---|
-| Stop a leaked key or a force push to `main` | [**dev-rules**](plugins/dev-rules) | Claude runs `git commit` or `git push`; its format hook runs after Claude writes a file |
-| Commit, test, review and open pull requests by command | [**dev-workflow**](plugins/dev-workflow) | you type `/dev-workflow:commit`, `:test`, `:review`, `:pr`; its message check runs after `git commit` |
+| Stop a leaked key or a force push to `main` | [**dev-rules**](plugins/dev-rules) | Claude runs `git commit` or `git push` |
+| Commit, test, review and open pull requests by command | [**dev-workflow**](plugins/dev-workflow) | you type `/dev-workflow:commit`, `:test`, `:review`, `:pr`; its format hook runs after Claude writes a file |
 | Get the cause, the fix and a test for an error | [**debug-triage**](plugins/debug-triage) | you paste the error |
 | Know what a pull request does before you read it | [**diff-explain**](plugins/diff-explain) | you ask what it does |
-| Get through a rebase or a merge conflict | [**git-advanced**](plugins/git-advanced) | you ask, or type `/git-advanced:resolve-conflict` |
+| Get through a rebase or a merge conflict | [**git-advanced**](plugins/git-advanced) | you ask, or type `/git-advanced:resolve-conflict`; its message check runs after `git commit` |
 | Restructure code without changing what it does | [**refactoring**](plugins/refactoring) | you ask, or type `/refactoring:refactor` |
 | Write cleaner Python | [**clean-code**](plugins/clean-code) | Claude writes or reviews Python |
 | Put an app in a container | [**docker-deploy**](plugins/docker-deploy) | you ask, or type `/docker-deploy:dockerize` |
