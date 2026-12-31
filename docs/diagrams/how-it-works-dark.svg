@@ -20,7 +20,7 @@ nodes:
     in: github
     evidence:
       - .claude-plugin/marketplace.json:2#sagar-dev-skills
-      - README.md:15#marketplace
+      - README.md:220#marketplace
   local:
     icon: github:file-directory
     label: plugins/&lt;name>/
@@ -44,7 +44,7 @@ nodes:
     label: Claude Code
     note: loads plugins at session start
     in: session
-    evidence: README.md:16#install
+    evidence: README.md:221#install
   skills:
     icon: tabler:book
     label: Skills

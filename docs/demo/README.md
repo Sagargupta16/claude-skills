@@ -1,6 +1,6 @@
 # Hook demo
 
-The terminal animation at the top of the [README](../../README.md#tested-guardrail-hooks) is generated, not recorded by hand.
+The terminal animation in the [README](../../README.md#tested-guardrail-hooks) is generated, not recorded by hand.
 
 | File | What it is |
 | --- | --- |
