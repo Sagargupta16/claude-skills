@@ -3,7 +3,7 @@
 # Use this to find the right plugin, skill, command, agent, or hook.
 #
 # Format: keyword -> file path (relative to repo root)
-# Updated: 2027-01-01 | Version: 5.12.2
+# Updated: 2027-01-01 | Version: 5.12.3
 
 stats:
   plugins: 16
