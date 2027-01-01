@@ -358,15 +358,15 @@ Which skills make sense without the rest of their plugin (from reading them, not
 
 Every line above is real output. [`scripts/demo.sh`](scripts/demo.sh) feeds those four commands to the hooks of `dev-rules` and `git-advanced` in a throwaway repo, and CI fails if what the hooks print stops matching the [committed transcript](docs/demo/hooks-demo.json). The animation is rendered from that transcript with [svg-forge](https://github.com/Sagargupta16/svg-forge); [docs/demo/README.md](docs/demo/README.md) has the commands.
 
-The six hooks run against [`tests/hooks/run.sh`](tests/hooks/run.sh), a table of 146 fixture cases on every pull request. Each case pipes a real payload into the hook on stdin, inside a scratch git repo with real branches, staged blobs, commits and an upstream remote, and expects `block` (exit 2), `warn` (exit 0 with a `systemMessage`) or `allow` (exit 0, silent).
+The six hooks run against [`tests/hooks/run.sh`](tests/hooks/run.sh), a table of 173 fixture cases on every pull request. Each case pipes a real payload into the hook on stdin, inside a scratch git repo with real branches, staged blobs, commits and an upstream remote, and expects `block` (exit 2), `warn` (exit 0 with a `systemMessage`) or `allow` (exit 0, silent).
 
 <details>
 <summary><b>What the cases cover, and how older releases do on them</b></summary>
 
 | Hook | Plugin | Cases | What they cover |
 |------|--------|------:|-----------------|
-| secret-guard | dev-rules | 79 | 15 credential forms, `git add` in the same command, `commit -a`, files named in the commit, `git -C`, PowerShell quoting, file names that carry code, false positives |
-| no-force-push | dev-rules | 35 | `-f`, `--force-with-lease`, `+refspec`, `src:main`, `HEAD`, `-fu`, `--all`, quoted branch names, PowerShell, feature branches |
+| secret-guard | dev-rules | 99 | 15 credential forms, placeholders, `git add` and `git init` in the same command, `commit -a`, files named in the commit, `git -C`, PowerShell quoting, file names that carry code, false positives |
+| no-force-push | dev-rules | 42 | `-f`, `--force-with-lease`, `+refspec`, `src:main`, `HEAD`, `-fu`, `--all`, quoted branch names, PowerShell, feature branches |
 | commit-lint | git-advanced | 13 | breaking-change `!`, scopes, unknown types, subjects over 72 chars |
 | auto-format | dev-workflow | 7 | formatter detection, a formatter that fails, missing files |
 | branch-guard | dev-rules | 6 | `main`, `master`, feature branches, `grep "git commit"` |
@@ -376,11 +376,11 @@ The same suite can replay any older release with `--ref`, which is how the earli
 
 | Hooks at | Cases passed | Why the rest fail |
 |----------|-------------:|-------------------|
-| `v5.2.0` | 43 / 146 | hooks read argv instead of stdin and blocked with `exit 1`, which does not block |
-| 5.3.0 (`d4256ed`) | 84 / 146 | `\s` and `\x27` inside `grep -E` brackets, missing token formats, `HEAD` and `-fu` force pushes, `feat!:` |
-| 5.4.0 (`83bbe07`) | 84 / 146 | same hooks as 5.3.0 |
-| 5.4.1 to 5.12.1 | 104 / 146 | `git add` in the same command, files named in the commit, `commit -S -am`, quoted branch names, the PowerShell tool |
-| 5.12.2 and later | 146 / 146 | |
+| `v5.2.0` | 45 / 173 | hooks read argv instead of stdin and blocked with `exit 1`, which does not block |
+| 5.3.0 (`d4256ed`) | 94 / 173 | `\s` and `\x27` inside `grep -E` brackets, missing token formats, `HEAD` and `-fu` force pushes, `feat!:` |
+| 5.4.0 (`83bbe07`) | 94 / 173 | same hooks as 5.3.0 |
+| 5.4.1 to 5.12.1 | 116 / 173 | `git add` in the same command, files named in the commit, `commit -S -am`, quoted branch names, the PowerShell tool, placeholders |
+| 5.12.2 and later | 173 / 173 | |
 
 ```bash
 bash tests/hooks/run.sh              # the hooks in this checkout
