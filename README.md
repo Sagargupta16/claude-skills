@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Plugins](https://img.shields.io/badge/plugins-16_%2B_6_external-green.svg)](#plugins)
-[![Version](https://img.shields.io/badge/version-5.12.2-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-5.12.3-orange.svg)](CHANGELOG.md)
 [![CI](https://github.com/Sagargupta16/claude-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Sagargupta16/claude-skills/actions)
 
 A plugin marketplace for Claude Code. Install only the plugins you want: hooks that stop a leaked key, commands for commits and pull requests, dependency and repo audits, refactoring, Docker, diagrams, video and more.
