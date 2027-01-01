@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.14.0] - 2027-01-01
+
+### Changed
+
+- **tidemark is listed at 0.3.0**, the version its main installs: each agent at work has a line with its model and time, an ask that has ended says at what time of day, and a row warns when the context is nearly full.
+
 ## [5.13.0] - 2027-01-01
 
 ### Changed
