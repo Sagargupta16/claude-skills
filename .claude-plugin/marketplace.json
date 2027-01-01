@@ -310,7 +310,7 @@
         "repo": "Sagargupta16/svg-forge"
       },
       "description": "Design animated SVGs that render everywhere: self-contained README cards, banners, headings, stats and streak cards, loaders, icons and diagrams that survive GitHub's image proxy, plus React and Motion scenes for web apps. Skills animated-svg, motion-scene, svg-audit; agent svg-designer; a generator for 23 kinds at any size with desktop and phone layouts and 15 contrast-checked themes or a brand color, starter packs for a whole README, a validator with WCAG contrast rules, a frame renderer and a safe minifier. Lives in its own repo.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": {
         "name": "Sagar Gupta"
       },
@@ -332,7 +332,7 @@
         "repo": "Sagargupta16/orrery"
       },
       "description": "Architecture, system design and business flow diagrams from a short YAML spec, drawn with the official AWS, Azure, Google Cloud, Kubernetes, GitHub and IBM icons plus 5,500 tech logos, auto-laid out and rendered to SVG, PNG, editable draw.io, React TSX, HTML and design documents. Skill orrery with a bundled CLI and an MCP server; commands /orrery:draw, /orrery:doc, /orrery:import-image, /orrery:review; agents planner, kind-router, diagram-author, image-importer, patch-proposer and four reviewers (accuracy, conventions, flow, legibility); 77 reference diagrams. Lives in its own repo.",
-      "version": "0.15.1",
+      "version": "0.15.2",
       "author": {
         "name": "Sagar Gupta"
       },
@@ -356,7 +356,7 @@
         "repo": "Sagargupta16/foreman"
       },
       "description": "Splits a task into subtasks, hands each one to a predefined agent type and picks Haiku, Sonnet, Opus or Fable for it by the kind of work, then runs the subtasks in dependency waves and verifies once. Skills dispatch and new-agent; agents scout, mechanic, researcher, builder, writer, reviewer, verifier, architect, debugger and specialist; seven task templates, a plan checker that catches overlapping file ownership before any agent starts, a run log whose stats suggest route changes, a plan-to-Workflow compiler and a scaffolder for new agents and agent plugins. Needs Python 3.12+. Lives in its own repo.",
-      "version": "0.4.1",
+      "version": "0.4.3",
       "author": {
         "name": "Sagar Gupta"
       },
@@ -378,7 +378,7 @@
         "repo": "Sagargupta16/zoetrope"
       },
       "description": "Short videos made from code: a brief becomes a storyboard you approve, a proof, a fresh-eyes review, a render and a final review, with every frame drawn in Python as a pure function of time, music and sound mastered to -14 LUFS, and 63 coded QA checks proven by planted-fault self tests. Skill zoetrope with 41 style cards; agents zoetrope-builder and zoetrope-reviewer. Needs uv and ffmpeg. Lives in its own repo.",
-      "version": "2.13.1",
+      "version": "2.13.2",
       "author": {
         "name": "Sagar Gupta"
       },
@@ -400,7 +400,7 @@
         "repo": "Sagargupta16/farrier"
       },
       "description": "Repairs a Claude Code setup that has aged: finds dead paths, contradictions, stale facts and overgrown text in CLAUDE.md, AGENTS.md, rules, skills, agents and memory notes, fixes working copies, has a second reader compare them, tests old against new with your own prompts in isolated sessions, and goes live only after your yes, with one command to undo it. Skill fix; agent checker. Needs Python 3.9+; the test sessions run on your own login. Lives in its own repo.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "Sagar Gupta"
       },

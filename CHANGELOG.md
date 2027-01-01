@@ -16,7 +16,7 @@
 
 ### Changed
 
-- **svg-forge is listed at 0.4.0, orrery at 0.15.1, foreman at 0.4.1 and zoetrope at 2.13.1**, the versions their main branches install, with descriptions that match.
+- **svg-forge is listed at 0.4.1, orrery at 0.15.2, foreman at 0.4.3, zoetrope at 2.13.2 and farrier at 0.1.2**, the versions their main branches install, with descriptions that match.
 - The hook table in `tests/hooks/run.sh` has 173 cases instead of 88.
 
 ## [5.12.1] - 2026-12-31
