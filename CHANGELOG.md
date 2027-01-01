@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.13.0] - 2027-01-01
+
+### Changed
+
+- **tidemark is listed at 0.2.0**, the version its main installs: a row says what it waits for, such as your permission or your answer, and names the agents at work with what each one does.
+
 ## [5.12.3] - 2027-01-01
 
 ### Changed

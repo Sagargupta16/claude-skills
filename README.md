@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Plugins](https://img.shields.io/badge/plugins-16_%2B_6_external-green.svg)](#plugins)
-[![Version](https://img.shields.io/badge/version-5.12.3-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-5.13.0-orange.svg)](CHANGELOG.md)
 [![CI](https://github.com/Sagargupta16/claude-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Sagargupta16/claude-skills/actions)
 
 A plugin marketplace for Claude Code. Install only the plugins you want: hooks that stop a leaked key, commands for commits and pull requests, dependency and repo audits, refactoring, Docker, diagrams, video and more.
@@ -177,7 +177,7 @@ Listed here, built and validated in their own repos. The marketplace entry point
 | **[foreman](https://github.com/Sagargupta16/foreman)** | `dispatch`, `new-agent` | scout, mechanic, researcher, builder, writer, reviewer, verifier, architect, debugger, specialist | capture (optional, off by default) | Splits a task into subtasks, hands each one to a predefined agent type and picks Haiku, Sonnet, Opus or Fable for it by the kind of work, then runs them in dependency waves and verifies once. A script checks every plan before any agent starts, a run log suggests route changes, and `/foreman:new-agent` scaffolds and lints new agents and agent plugins. Needs Python 3.12+. |
 | **[zoetrope](https://github.com/Sagargupta16/zoetrope)** | `zoetrope` | zoetrope-builder, zoetrope-reviewer | - | Short videos made from code: a storyboard you approve, a proof, a fresh-eyes review, a render and a final review, with every frame a pure function of time and coded QA checks on the file. Its style cards go from product launches and explainers to 9:16 reels, game parodies and one real 3D character. Needs uv and ffmpeg. |
 | **[farrier](https://github.com/Sagargupta16/farrier)** | `fix` | checker | - | Repairs a Claude Code setup that has aged: finds dead paths, contradictions, stale facts and overgrown text in `CLAUDE.md`, `AGENTS.md`, rules, skills, agents and memory notes, fixes working copies and has a second reader compare them. Then it tests old against new with your own prompts in isolated sessions, goes live only after your yes, and puts every file back with one command if you want it undone. Needs Python 3.9+; the test sessions run on your own login and count as normal usage. |
-| **[tidemark](https://github.com/Sagargupta16/tidemark)** | `help` | - | the box (one hooks module) | Shows how far each ask is, right above the prompt: the steps finished of the steps planned, the time spent, and the time left as a range that learns from your own past asks. Asks waiting in line and background agents show too, and an open question or permission stops the clock. For the terminal and the Code tab of the Desktop app. Needs Claude Code 2.1.337+. |
+| **[tidemark](https://github.com/Sagargupta16/tidemark)** | `help` | - | the box (one hooks module) | Shows how far each ask is, right above the prompt: the steps finished of the steps planned, the time spent, and the time left as a range that learns from your own past asks. Asks waiting in line show too, and so do the agents at work with what each one does. While Claude waits for you the row says for what, and the clock stops. For the terminal and the Code tab of the Desktop app. Needs Claude Code 2.1.337+. |
 
 </details>
 
