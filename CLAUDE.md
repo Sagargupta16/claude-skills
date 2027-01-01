@@ -18,15 +18,16 @@ CI (`validate.yml`) runs these and skillcheck. After changing a hook's messages,
 ## Not visible in the code
 
 - `release.yml` runs after validation passes on `main`: when `v<metadata.version>` in `marketplace.json` has no release yet, it tags and publishes one with that version's CHANGELOG section. Bumping `metadata.version` is what releases.
-- A local plugin's `source` is the full path `./plugins/{name}`: `plugin install` and `plugin update` do not resolve `metadata.pluginRoot`.
-- Entries with `{"source": "github"}` are validated in their own repos; here only the entry's shape is checked. Their `version` is written by hand in `marketplace.json`.
+- A local plugin's `source` is the full path `./plugins/{name}`, and there is no `metadata.pluginRoot`: Claude Code ignores it for such a path, and with it Copilot CLI installs none of the 16 plugins.
+- Entries with `{"source": "github"}` are validated in their own repos; here only the entry's shape is checked. Their `version` is written by hand in `marketplace.json` and is only a label: no entry is pinned with `ref` or `sha`, so an install takes what that repo's `main` has.
 - Nothing checks that a plugin's `.claude-plugin/plugin.json` version matches its `marketplace.json` entry; change both.
 - `configs/settings.template.json` enables every plugin and `configs/recommended-plugins.md` tiers them: update them, and the README tables and install commands, when a plugin is added or removed.
 
 ## Gotchas
 
 - A hook runs only when `hooks/hooks.json` registers it (events nested under a `hooks` key); scripts are never discovered by themselves.
-- A hook gets the tool call as JSON on stdin, not as arguments, and a `Bash` matcher fires on every Bash call, so gate on the event, the tool and then the command.
+- A hook gets the tool call as JSON on stdin, not as arguments, and a `Bash` matcher fires on every Bash call, so gate on the event, the tool and then the command. Match `Bash|PowerShell`: `Bash` alone misses every command of the PowerShell tool.
+- The `dev-rules` hooks read a command through `hooks/lib/git-commands.sh`. `agent-brain` ships a copy of it and of `secret-guard.sh`: change both repos.
 - Exit 0 is no decision, exit 2 blocks with stderr as the reason, any other code is a non-blocking error. Exit-0 stdout reaches only the debug log, so a warn-only hook prints a `systemMessage` JSON object.
 - Hook scripts start with `#!/usr/bin/env bash` and `set -euo pipefail`. Fake secrets in the hook tests are built from split strings so no file holds a literal token.
 - The command frontmatter field is `user-invocable`; `user_invocable` is not read and the validator rejects it.

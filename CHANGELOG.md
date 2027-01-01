@@ -1,5 +1,24 @@
 # Changelog
 
+## [5.12.2] - 2027-01-01
+
+### Fixed
+
+- **`secret-guard` reads everything a commit would take in, not only what is already staged.** A key passed when `git add` ran in the same command as the commit, when the commit named the file, and with `git commit -S -am`. It now also reads the files of a `git add` in front of the commit and those the commit names, follows `cd` and `git -C`, and understands quotes and paths with spaces. A key in a file that is not part of the commit does not block it. The block message names each file and the pattern, never the value.
+- **`secret-guard` checks the first commit of a new repository**, as in `git init; git add .; git commit`. When it cannot, because the folder is not there yet either, it says so.
+- **`secret-guard` lets placeholders pass**: `${DB_PASSWORD}` or `changeme` as a password, `postgres:postgres@` in a connection string, and the example access keys of the AWS documentation. It judges each value it finds, so a real key on the same line still blocks.
+- **`no-force-push` sees a quoted branch name.** `git push --force origin "main"` passed.
+- **The `dev-rules` hooks no longer lose a git command behind a `$` or an assignment.** After `grep "\.py$"` the rest of the line was read as text, and PowerShell's `$out = git push --force origin main` was not seen as a command.
+- **The five shell hooks also run for Claude Code's PowerShell tool.** They matched `Bash` only, so nothing checked a command on a Windows setup where Claude uses PowerShell.
+- **`auto-format` names Biome's npm package in full**, `@biomejs/biome`, when it runs it through `npx`. An installed Biome runs as before.
+- **The three `dev-rules` hooks are faster**: on Windows, 0.15 s instead of 0.6 s together for a command without `git`, and 0.4 s instead of 1.1 s for a clean commit. They share one reader, `hooks/lib/git-commands.sh`.
+- **Copilot CLI can install the 16 plugins.** `metadata.pluginRoot` is gone from `marketplace.json`: Claude Code ignores it for paths that start with `./`, and Copilot CLI put it in front of them and looked in `plugins/plugins/`.
+
+### Changed
+
+- **svg-forge is listed at 0.4.1, orrery at 0.15.2, foreman at 0.4.3, zoetrope at 2.13.2 and farrier at 0.1.2**, the versions their main branches install, with descriptions that match.
+- The hook table in `tests/hooks/run.sh` has 173 cases instead of 88.
+
 ## [5.12.1] - 2026-12-31
 
 ### Changed
@@ -74,7 +93,7 @@
 
 ### Added
 
-- **The short-video plugin, the third external plugin (now `zoetrope`).** Short videos made from code: a brief becomes a storyboard you approve, then a proof, a fresh-eyes review, a render and a final review bound to the file's content hashes. Every frame is drawn in Python as a pure function of time, the music and sound effects are synthesized in numpy and mastered to -14 LUFS, and 58 coded QA checks run on the file. One skill with six styles (signal, ledger, blueprint, marquee, pulse, cartridge) and two agents, builder and reviewer. It lives in [Sagargupta16/the short-video plugin](https://github.com/Sagargupta16/the short-video plugin) and is listed with a `{"source": "github", "repo": "Sagargupta16/the short-video plugin"}` entry at 0.1.0, so `/plugin install the short-video plugin@sagar-dev-skills` fetches it from that repo. README "External Plugins" table, install line, `reference.yaml` index, the settings template and the CLAUDE.md inventory follow.
+- **The short-video plugin, the third external plugin (now `zoetrope`).** Short videos made from code: a brief becomes a storyboard you approve, then a proof, a fresh-eyes review, a render and a final review bound to the file's content hashes. Every frame is drawn in Python as a pure function of time, the music and sound effects are synthesized in numpy and mastered to -14 LUFS, and 58 coded QA checks run on the file. One skill with six styles (signal, ledger, blueprint, marquee, pulse, cartridge) and two agents, builder and reviewer. It lives in Sagargupta16/the short-video plugin and is listed with a `{"source": "github", "repo": "Sagargupta16/the short-video plugin"}` entry at 0.1.0, so `/plugin install the short-video plugin@sagar-dev-skills` fetches it from that repo. README "External Plugins" table, install line, `reference.yaml` index, the settings template and the CLAUDE.md inventory follow.
 
 ## [5.6.1] - 2026-10-25
 

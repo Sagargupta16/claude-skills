@@ -43,7 +43,9 @@ case "$EXT" in
   js|jsx|ts|tsx|css|scss|json|md|yaml|yml|html)
     # JS/TS ecosystem: biome > prettier > dprint
     if [ -f "biome.json" ] || [ -f "biome.jsonc" ]; then
-      format_with npx biome format --write "$FILE"
+      # The scoped name: `biome` on npm is another package, and npx fetches what is
+      # not installed.
+      format_with npx @biomejs/biome format --write "$FILE"
     elif [ -f ".prettierrc" ] || [ -f ".prettierrc.json" ] || [ -f "prettier.config.js" ] || [ -f "prettier.config.mjs" ]; then
       format_with npx prettier --write "$FILE"
     elif [ -f "dprint.json" ]; then

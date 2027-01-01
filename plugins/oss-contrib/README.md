@@ -25,7 +25,7 @@ Registered in [`hooks/hooks.json`](hooks/hooks.json). Needs `jq` on your PATH to
 
 | Hook | Event / matcher | Description |
 |------|-----------------|-------------|
-| `upstream-sync-check` | PreToolUse / `Bash`, on `gh pr create` | Warns when the branch is behind the upstream default branch. Skips repos with no `upstream` remote, and never blocks |
+| `upstream-sync-check` | PreToolUse / `Bash\|PowerShell`, on `gh pr create` | Warns when the branch is behind the upstream default branch. Skips repos with no `upstream` remote, and never blocks |
 
 ## Example
 

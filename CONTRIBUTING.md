@@ -39,7 +39,7 @@ Contributions are welcome. Here's how to add or improve skills, agents, and hook
    ```
    Skills, commands, and agents are auto-discovered from their conventional directories. Hook **scripts** are not -- they only run if `hooks/hooks.json` registers them (see [Hook Format](#hook-format)).
 
-4. Add the plugin to `.claude-plugin/marketplace.json` with `source` as the full relative path (`./plugins/your-plugin`). A bare directory name breaks `plugin install` and `plugin update` because the CLI does not resolve `metadata.pluginRoot` -- see the 4.2.1 entry in [CHANGELOG.md](CHANGELOG.md). The validator accepts both forms for backwards compatibility, so it will not catch this for you.
+4. Add the plugin to `.claude-plugin/marketplace.json` with `source` as the full relative path (`./plugins/your-plugin`). A bare directory name breaks `plugin install` and `plugin update` -- see the 4.2.1 entry in [CHANGELOG.md](CHANGELOG.md). Do not add `metadata.pluginRoot`: Claude Code ignores it for a `./` path, and Copilot CLI puts it in front of the path and then looks in `plugins/plugins/`. The validator accepts both forms for backwards compatibility, so it will not catch this for you.
 
 5. Update the README.md plugin table
 
@@ -103,7 +103,7 @@ Hooks are shell scripts that Claude Code runs on tool events. Place the script i
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
@@ -117,7 +117,7 @@ Hooks are shell scripts that Claude Code runs on tool events. Place the script i
 }
 ```
 
-Always reference the script through `${CLAUDE_PLUGIN_ROOT}` so the path resolves wherever the plugin is installed. `matcher` is a case-sensitive regex over the tool name (`Bash`, `Write|Edit`, `*`).
+Always reference the script through `${CLAUDE_PLUGIN_ROOT}` so the path resolves wherever the plugin is installed. `matcher` is a case-sensitive regex over the tool name (`Bash|PowerShell`, `Write|Edit`, `*`). A hook that inspects shell commands needs both tools: on Windows Claude runs commands through [PowerShell](https://code.claude.com/docs/en/hooks#powershell) wherever that tool is on, and `Bash` alone never fires there.
 
 The event name has to be one Claude Code dispatches. This marketplace only uses `PreToolUse` and `PostToolUse`; the full set is in the [hook events reference](https://code.claude.com/docs/en/hooks#hook-events), and `validate-plugins.sh` checks a manifest's keys against it. There is no `PreToolCall` or `PostToolCall`.
 
@@ -129,14 +129,14 @@ Claude Code passes the tool call as JSON on **stdin**, not as arguments. Read it
 
 ```bash
 INPUT=$(cat || true)
-CMD=$(jq -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null || true)   # Bash
+CMD=$(jq -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null || true)   # Bash, PowerShell
 FILE=$(jq -r '.tool_input.file_path // empty' <<<"$INPUT" 2>/dev/null || true) # Write/Edit
 ```
 
-`.hook_event_name` and `.tool_name` are on the same payload. Check them, because a hook can be registered against more than one event and a `Bash` matcher fires on *every* Bash call:
+`.hook_event_name` and `.tool_name` are on the same payload. Check them, because a hook can be registered against more than one event and a `Bash|PowerShell` matcher fires on *every* shell call:
 
 ```bash
-[ "$(jq -r '.tool_name // empty' <<<"$INPUT")" = "Bash" ] || exit 0
+case "$(jq -r '.tool_name // empty' <<<"$INPUT")" in Bash | PowerShell) ;; *) exit 0 ;; esac
 ```
 
 Then gate on the command you actually care about. Matching the raw string is not enough -- `grep -rn "git commit" docs/` contains `git commit` and is read-only -- so split on shell separators and require the statement to *start* with the program:
@@ -148,6 +148,8 @@ while IFS= read -r segment; do
   grep -qE '(^|[[:space:]])commit([[:space:]]|$)' <<<"$segment" && RUN=1
 done < <(tr ';|&\n' '\n' <<<"$CMD")
 ```
+
+That is enough for a warning. A hook that blocks has to read the arguments too, with their quotes, line continuations and `cd`: the `dev-rules` hooks get them from [`lib/git-commands.sh`](plugins/dev-rules/hooks/lib/git-commands.sh), which calls a function for every `git` command in the call.
 
 ### Exit codes
 

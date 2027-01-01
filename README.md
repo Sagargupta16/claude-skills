@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Plugins](https://img.shields.io/badge/plugins-16_%2B_6_external-green.svg)](#plugins)
-[![Version](https://img.shields.io/badge/version-5.12.1-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-5.12.2-orange.svg)](CHANGELOG.md)
 [![CI](https://github.com/Sagargupta16/claude-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Sagargupta16/claude-skills/actions)
 
 A plugin marketplace for Claude Code. Install only the plugins you want: hooks that stop a leaked key, commands for commits and pull requests, dependency and repo audits, refactoring, Docker, diagrams, video and more.
@@ -20,7 +20,7 @@ A plugin marketplace for Claude Code. Install only the plugins you want: hooks t
 claude plugin install dev-rules --marketplace Sagargupta16/claude-skills
 ```
 
-Then start a new session. From now on, in the commands Claude runs with its Bash tool, `dev-rules` blocks a `git push --force` to `main` and a `git commit` with an already staged API key in a format it knows, and warns about a commit made directly on `main`. A `git add` in the same command as the commit is not scanned. Its hooks need `jq` on your PATH.
+Then start a new session. From now on, in the commands Claude runs with its Bash or PowerShell tool, `dev-rules` blocks a `git push --force` to `main` and a `git commit` that would take in an API key in a format it knows, and warns about a commit made directly on `main`. It reads what is staged and what the command itself adds: the files of a `git add` in front of the commit, of `commit -a`, and those the commit names. A file that the same command writes is not seen, because a hook runs before the command does. Its hooks need `jq` on your PATH.
 
 **[How it works](#how-it-works)** | **[Find your plugin](#plugins)** | **[Install](#installation)** | **[Other agents](#other-agents)** | **[The hooks, tested](#tested-guardrail-hooks)**
 
@@ -57,7 +57,7 @@ The spec behind the picture is [`docs/diagrams/how-it-works.yaml`](docs/diagrams
 
 - **Content only, no runtime.** What you install from this repo is Markdown, JSON and bash. Claude Code is the runtime; this repo only ships what it loads.
 - **Progressive disclosure.** A skill's `description` is the only part always in context, so each one starts with `Use when ...` to say exactly when it should fire. Long rule sets (`clean-code`, `motion`) live in `references/` and load only when the skill needs them.
-- **Hooks follow Claude Code's contract, not a guess at it.** Each script is registered in `hooks/hooks.json`, reads the tool call as JSON on stdin and warns through a `systemMessage` JSON object. The five Bash hooks also gate on `hook_event_name` and `tool_name` and split the command on shell separators so `grep "git commit"` does not trigger them, and the two that stop a call (`secret-guard`, `no-force-push`) block with `exit 2`. `auto-format` runs on `Write|Edit` and never blocks. 5.3.0 is the release where all six hooks were found inert and rewired; the [CHANGELOG](CHANGELOG.md) has the full story.
+- **Hooks follow Claude Code's contract, not a guess at it.** Each script is registered in `hooks/hooks.json`, reads the tool call as JSON on stdin and warns through a `systemMessage` JSON object. The five shell hooks match `Bash|PowerShell`, gate on `hook_event_name` and `tool_name` and split the command on shell separators so `grep "git commit"` does not trigger them, and the two that stop a call (`secret-guard`, `no-force-push`) block with `exit 2`. `auto-format` runs on `Write|Edit` and never blocks. 5.3.0 is the release where all six hooks were found inert and rewired; the [CHANGELOG](CHANGELOG.md) has the full story.
 - **External plugins stay in their own repo.** `svg-forge`, for example, is listed with a `github` source, so it is versioned, tested and released on its own while installing from this marketplace.
 - **CI guards the format.** Every pull request and every push to `main` runs [`scripts/validate-plugins.sh`](scripts/validate-plugins.sh) (manifests, frontmatter, hook registration against the real event list), [skillcheck](https://github.com/Sagargupta16/skillcheck) (Agent Skills spec lint), [`scripts/check-links.sh`](scripts/check-links.sh) (relative links across every tracked Markdown file), the [hook test suite](tests/hooks/run.sh) and a diff of the demo transcript against what the hooks print today.
 - **Each new version becomes a release.** When `Validate Plugins` passes on `main`, the [Release workflow](.github/workflows/release.yml) reads `metadata.version` from `marketplace.json` and, if `v<version>` does not exist yet, tags that commit and publishes a GitHub Release whose notes are that version's CHANGELOG section ([`scripts/release-notes.sh`](scripts/release-notes.sh)).
@@ -334,8 +334,6 @@ npx skills add Sagargupta16/claude-skills --skill debug-triage -a gemini-cli
 
 The skill lands in `.agents/skills/` of your project. Leave out `-a` and the [installer](https://github.com/vercel-labs/skills) asks which agents you use.
 
-Copilot CLI can add this marketplace too, but does not install the 16 plugins from it: it looks for them in `plugins/plugins/` (tested with 1.0.129). Use the command above there.
-
 </details>
 
 Which skills make sense without the rest of their plugin (from reading them, not from a test in every agent):
@@ -360,28 +358,29 @@ Which skills make sense without the rest of their plugin (from reading them, not
 
 Every line above is real output. [`scripts/demo.sh`](scripts/demo.sh) feeds those four commands to the hooks of `dev-rules` and `git-advanced` in a throwaway repo, and CI fails if what the hooks print stops matching the [committed transcript](docs/demo/hooks-demo.json). The animation is rendered from that transcript with [svg-forge](https://github.com/Sagargupta16/svg-forge); [docs/demo/README.md](docs/demo/README.md) has the commands.
 
-The six hooks run against [`tests/hooks/run.sh`](tests/hooks/run.sh), a table of 88 fixture cases on every pull request. Each case pipes a real payload into the hook on stdin, inside a scratch git repo with real branches, staged blobs, commits and an upstream remote, and expects `block` (exit 2), `warn` (exit 0 with a `systemMessage`) or `allow` (exit 0, silent).
+The six hooks run against [`tests/hooks/run.sh`](tests/hooks/run.sh), a table of 173 fixture cases on every pull request. Each case pipes a real payload into the hook on stdin, inside a scratch git repo with real branches, staged blobs, commits and an upstream remote, and expects `block` (exit 2), `warn` (exit 0 with a `systemMessage`) or `allow` (exit 0, silent).
 
 <details>
 <summary><b>What the cases cover, and how older releases do on them</b></summary>
 
 | Hook | Plugin | Cases | What they cover |
 |------|--------|------:|-----------------|
-| secret-guard | dev-rules | 31 | 15 credential forms, `commit -a`, staged vs working copy, chained commands, false positives |
-| no-force-push | dev-rules | 28 | `-f`, `--force-with-lease`, `+refspec`, `src:main`, `HEAD`, `-fu`, `--all`, feature branches |
-| commit-lint | git-advanced | 12 | breaking-change `!`, scopes, unknown types, subjects over 72 chars |
+| secret-guard | dev-rules | 99 | 15 credential forms, placeholders, `git add` and `git init` in the same command, `commit -a`, files named in the commit, `git -C`, PowerShell quoting, file names that carry code, false positives |
+| no-force-push | dev-rules | 42 | `-f`, `--force-with-lease`, `+refspec`, `src:main`, `HEAD`, `-fu`, `--all`, quoted branch names, PowerShell, feature branches |
+| commit-lint | git-advanced | 13 | breaking-change `!`, scopes, unknown types, subjects over 72 chars |
 | auto-format | dev-workflow | 7 | formatter detection, a formatter that fails, missing files |
-| branch-guard | dev-rules | 5 | `main`, `master`, feature branches, `grep "git commit"` |
-| upstream-sync-check | oss-contrib | 5 | no upstream, level, 2 commits behind, look-alike commands |
+| branch-guard | dev-rules | 6 | `main`, `master`, feature branches, `grep "git commit"` |
+| upstream-sync-check | oss-contrib | 6 | no upstream, level, 2 commits behind, look-alike commands |
 
 The same suite can replay any older release with `--ref`, which is how the earlier hook bugs show up as numbers:
 
 | Hooks at | Cases passed | Why the rest fail |
 |----------|-------------:|-------------------|
-| `v5.2.0` | 31 / 88 | hooks read argv instead of stdin and blocked with `exit 1`, which does not block |
-| 5.3.0 (`d4256ed`) | 71 / 88 | `\s` and `\x27` inside `grep -E` brackets, missing token formats, `HEAD` and `-fu` force pushes, `feat!:` |
-| 5.4.0 (`83bbe07`) | 71 / 88 | same hooks as 5.3.0 |
-| 5.4.1 and later | 88 / 88 | |
+| `v5.2.0` | 45 / 173 | hooks read argv instead of stdin and blocked with `exit 1`, which does not block |
+| 5.3.0 (`d4256ed`) | 94 / 173 | `\s` and `\x27` inside `grep -E` brackets, missing token formats, `HEAD` and `-fu` force pushes, `feat!:` |
+| 5.4.0 (`83bbe07`) | 94 / 173 | same hooks as 5.3.0 |
+| 5.4.1 to 5.12.1 | 116 / 173 | `git add` in the same command, files named in the commit, `commit -S -am`, quoted branch names, the PowerShell tool, placeholders |
+| 5.12.2 and later | 173 / 173 | |
 
 ```bash
 bash tests/hooks/run.sh              # the hooks in this checkout

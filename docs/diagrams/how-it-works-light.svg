@@ -26,19 +26,19 @@ nodes:
     label: plugins/&lt;name>/
     note: 16 plugins in this repo
     in: github
-    evidence: .claude-plugin/marketplace.json:15#./plugins/dev-workflow
+    evidence: .claude-plugin/marketplace.json:14#./plugins/dev-workflow
   external:
     icon: github:repo
     label: External plugin repos
     note: svg-forge, orrery, foreman, zoetrope, farrier, tidemark
     in: github
     evidence:
-      - .claude-plugin/marketplace.json:308#svg-forge
-      - .claude-plugin/marketplace.json:330#orrery
-      - .claude-plugin/marketplace.json:354#foreman
-      - .claude-plugin/marketplace.json:376#zoetrope
-      - .claude-plugin/marketplace.json:398#farrier
-      - .claude-plugin/marketplace.json:420#tidemark
+      - .claude-plugin/marketplace.json:307#svg-forge
+      - .claude-plugin/marketplace.json:329#orrery
+      - .claude-plugin/marketplace.json:353#foreman
+      - .claude-plugin/marketplace.json:375#zoetrope
+      - .claude-plugin/marketplace.json:397#farrier
+      - .claude-plugin/marketplace.json:419#tidemark
   claude:
     icon: logos:claude-code
     label: Claude Code
@@ -76,29 +76,29 @@ nodes:
     label: Hook script
     note: reads the tool call as JSON on stdin
     in: session
-    evidence: plugins/dev-rules/hooks/secret-guard.sh:22#INPUT
+    evidence: plugins/dev-rules/hooks/secret-guard.sh:17#read_call
   blocked:
     icon: tabler:hand-stop
     label: Tool call blocked
     note: secret-guard, no-force-push
     in: session
     evidence:
-      - plugins/dev-rules/hooks/secret-guard.sh:134#exit
-      - plugins/dev-rules/hooks/no-force-push.sh:140#exit
+      - plugins/dev-rules/hooks/secret-guard.sh:236#exit
+      - plugins/dev-rules/hooks/no-force-push.sh:112#exit
   warned:
     icon: tabler:alert-triangle
     label: Warning shown
     note: four warn-only hooks
     in: session
     evidence:
-      - plugins/dev-rules/hooks/branch-guard.sh:44#systemMessage
+      - plugins/dev-rules/hooks/branch-guard.sh:24#systemMessage
       - plugins/git-advanced/hooks/commit-lint.sh:71#systemMessage
   allowed:
     icon: tabler:circle-check
     label: Tool call allowed
     note: nothing to report
     in: session
-    evidence: plugins/dev-rules/hooks/branch-guard.sh:47#exit
+    evidence: plugins/dev-rules/hooks/branch-guard.sh:31#exit
 
 edges:
   - "manifest -> local: source: ./plugins/&lt;name>"
