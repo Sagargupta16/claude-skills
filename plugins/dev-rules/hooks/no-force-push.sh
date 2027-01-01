@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # no-force-push.sh - Blocks force pushes to protected branches
-# Hook event: PreToolUse, matcher Bash (registered in hooks/hooks.json)
+# Hook event: PreToolUse, matcher Bash|PowerShell (registered in hooks/hooks.json)
 #
 # Inspects the branch the push would rewrite, not just the checked-out branch,
 # so `git push --force origin main` from a feature branch is caught too. Also
@@ -11,8 +11,10 @@ set -euo pipefail
 
 PROTECTED='^(main|master|production|release)$'
 
-# Claude Code passes the tool call as JSON on stdin, not as arguments.
-if ! command -v jq &>/dev/null; then
+source "${BASH_SOURCE[0]%/*}/lib/git-commands.sh"
+
+read_call PreToolUse push || exit 0
+if [ "$NO_JQ" -eq 1 ]; then
   # stdout on exit 0 only reaches the debug log, so a plain echo would tell
   # nobody the guard is off. `systemMessage` is the documented way to show the
   # user a message. https://code.claude.com/docs/en/hooks#json-output
@@ -20,46 +22,15 @@ if ! command -v jq &>/dev/null; then
   exit 0
 fi
 
-INPUT=$(cat || true)
-EVENT=$(jq -r '.hook_event_name // empty' <<<"$INPUT" 2>/dev/null || true)
-TOOL=$(jq -r '.tool_name // empty' <<<"$INPUT" 2>/dev/null || true)
-CMD=$(jq -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null || true)
-
-[ "$EVENT" = "PreToolUse" ] || exit 0
-[ "$TOOL" = "Bash" ] || exit 0
-
-# Pull out the statements that actually run `git push`. Splitting on shell
-# separators first keeps `echo "never git push -f here"` from matching, because
-# that statement starts with echo, not git.
-PUSH_SEGMENTS=()
-while IFS= read -r segment; do
-  segment="${segment#"${segment%%[![:space:]]*}"}"
-  [[ "$segment" =~ ^git([[:space:]]|$) ]] || continue
-  grep -qE '(^|[[:space:]])push([[:space:]]|$)' <<<"$segment" || continue
-  PUSH_SEGMENTS+=("$segment")
-done < <(tr ';|&\n' '\n' <<<"$CMD")
-
-[ ${#PUSH_SEGMENTS[@]} -gt 0 ] || exit 0
-
-CURRENT=$(git branch --show-current 2>/dev/null || echo "")
-
 # Reports the branch a force push would rewrite, or nothing when the push is
 # not forced or not aimed at a protected branch.
 protected_target() {
-  local segment="$1"
-  local -a tokens
-  read -r -a tokens <<<"$segment"
-
-  local seen_push=0 force=0 everything=0 skip_value=0 remote_seen=0
+  local force=0 everything=0 skip_value=0 remote_seen=0
   local -a refspecs=()
   local token
-  for token in "${tokens[@]}"; do
+  for token in "$@"; do
     if [ "$skip_value" -eq 1 ]; then
       skip_value=0
-      continue
-    fi
-    if [ "$seen_push" -eq 0 ]; then
-      [ "$token" = "push" ] && seen_push=1
       continue
     fi
     case "$token" in
@@ -86,8 +57,6 @@ protected_target() {
         ;;
     esac
   done
-
-  [ "$seen_push" -eq 1 ] || return 0
 
   # `git push --force --all` and `--mirror` rewrite every branch, main included.
   if [ "$force" -eq 1 ] && [ "$everything" -eq 1 ]; then
@@ -126,9 +95,12 @@ protected_target() {
   done
 }
 
-for segment in "${PUSH_SEGMENTS[@]}"; do
-  TARGET=$(protected_target "$segment")
-  [ -n "$TARGET" ] || continue
+on_git() {
+  [ "$1" = push ] || return 0
+  shift
+  CURRENT=$("${GIT[@]}" branch --show-current 2>/dev/null || echo "")
+  TARGET=$(protected_target "$@")
+  [ -n "$TARGET" ] || return 0
   # stderr is what Claude Code surfaces as the reason a call was blocked.
   {
     echo "BLOCKED: Force push to $TARGET is not allowed."
@@ -138,6 +110,8 @@ for segment in "${PUSH_SEGMENTS[@]}"; do
     echo "  git pull --rebase origin <branch>"
   } >&2
   exit 2
-done
+}
+
+each_git on_git
 
 exit 0

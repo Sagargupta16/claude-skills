@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Focused Claude Code plugins covering everyday dev workflow, git, OSS contributions, Docker, dependency audits, repo hygiene, refactoring, FARM stack, context management, diff explanation, debug triage, Renovate triage, session audit, Python clean code, animation/motion, animated SVG design (svg-forge), architecture diagrams (orrery), short videos made from code (zoetrope), task splitting with a model picked per subtask (foreman), repair of an aged Claude Code setup (farrier) and a live view of how far each ask is (tidemark), each from its own repo. Opinionated, battle-tested across 60+ repos.",
-    "version": "5.12.1",
+    "version": "5.12.2",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -33,7 +33,7 @@
       "name": "dev-rules",
       "source": "./plugins/dev-rules",
       "description": "Development guardrails -- git safety, security best practices, PR workflow discipline, context optimization, CLAUDE.md authoring rules, and important tag patterns. Hooks: secret-guard, no-force-push, branch-guard.",
-      "version": "4.4.1",
+      "version": "4.4.2",
       "author": {
         "name": "Sagar Gupta"
       },
@@ -107,7 +107,7 @@
       "name": "oss-contrib",
       "source": "./plugins/oss-contrib",
       "description": "Open source contribution workflow -- upstream sync, CONTRIBUTING.md compliance, code style matching, PR preparation, CLA/DCO signing, AI disclosure, and PR quality bar. Agent: pr-analyzer. Hook: upstream-sync-check. Commands use dynamic context injection.",
-      "version": "4.4.0",
+      "version": "4.4.1",
       "author": {
         "name": "Sagar Gupta"
       },
@@ -161,7 +161,7 @@
       "name": "git-advanced",
       "source": "./plugins/git-advanced",
       "description": "Advanced git operations -- rebasing, cherry-picking, conflict resolution, bisect, stash management, history exploration, and undo strategies. Agent: git-assistant. Hook: commit-lint.",
-      "version": "4.1.1",
+      "version": "4.1.2",
       "author": {
         "name": "Sagar Gupta"
       },

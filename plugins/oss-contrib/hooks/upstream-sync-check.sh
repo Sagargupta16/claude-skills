@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # upstream-sync-check.sh - Warns if fork is behind upstream before PR creation
-# Hook event: PreToolUse, matcher Bash (registered in hooks/hooks.json)
+# Hook event: PreToolUse, matcher Bash|PowerShell (registered in hooks/hooks.json)
 #
 # Checks if the current fork branch is behind the upstream default branch.
 # Warns the user to rebase/merge before creating a PR. Never blocks.
@@ -17,9 +17,9 @@ TOOL=$(jq -r '.tool_name // empty' <<<"$INPUT" 2>/dev/null || true)
 CMD=$(jq -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null || true)
 
 [ "$EVENT" = "PreToolUse" ] || exit 0
-[ "$TOOL" = "Bash" ] || exit 0
+[ "$TOOL" = "Bash" ] || [ "$TOOL" = "PowerShell" ] || exit 0
 
-# Only run before a PR is created. This hook sees every Bash call and the
+# Only run before a PR is created. This hook sees every shell call and the
 # upstream fetch below is far too slow to do on all of them. Splitting on shell
 # separators first keeps `grep -rn "gh pr create" docs/` from matching, because
 # that statement starts with grep, not gh.

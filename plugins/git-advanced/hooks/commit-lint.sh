@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # commit-lint.sh - Validates conventional commit message format
-# Hook event: PostToolUse, matcher Bash (registered in hooks/hooks.json)
+# Hook event: PostToolUse, matcher Bash|PowerShell (registered in hooks/hooks.json)
 #
 # Checks that commit messages follow conventional commit format:
 # type: description (e.g., feat: add user auth)
@@ -18,9 +18,9 @@ TOOL=$(jq -r '.tool_name // empty' <<<"$INPUT" 2>/dev/null || true)
 CMD=$(jq -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null || true)
 
 [ "$EVENT" = "PostToolUse" ] || exit 0
-[ "$TOOL" = "Bash" ] || exit 0
+[ "$TOOL" = "Bash" ] || [ "$TOOL" = "PowerShell" ] || exit 0
 
-# Only lint after a git commit -- this hook sees every Bash call. Splitting on
+# Only lint after a git commit -- this hook sees every shell call. Splitting on
 # shell separators first keeps `grep -rn "git commit" docs/` from matching,
 # because that statement starts with grep, not git.
 LINT=0

@@ -24,7 +24,7 @@ Registered in [`hooks/hooks.json`](hooks/hooks.json). Needs `jq` on your PATH to
 
 | Hook | Event / matcher | Description |
 |------|-----------------|-------------|
-| `commit-lint` | PostToolUse / `Bash`, on `git commit` | Checks the new commit's conventional-commit format and subject length. Warns only, never blocks |
+| `commit-lint` | PostToolUse / `Bash\|PowerShell`, on `git commit` | Checks the new commit's conventional-commit format and subject length. Warns only, never blocks |
 
 ## Example
 

@@ -26,7 +26,8 @@ CI (`validate.yml`) runs these and skillcheck. After changing a hook's messages,
 ## Gotchas
 
 - A hook runs only when `hooks/hooks.json` registers it (events nested under a `hooks` key); scripts are never discovered by themselves.
-- A hook gets the tool call as JSON on stdin, not as arguments, and a `Bash` matcher fires on every Bash call, so gate on the event, the tool and then the command.
+- A hook gets the tool call as JSON on stdin, not as arguments, and a `Bash` matcher fires on every Bash call, so gate on the event, the tool and then the command. Match `Bash|PowerShell`: `Bash` alone misses every command of the PowerShell tool.
+- The `dev-rules` hooks read a command through `hooks/lib/git-commands.sh`. `agent-brain` ships a copy of it and of `secret-guard.sh`: change both repos.
 - Exit 0 is no decision, exit 2 blocks with stderr as the reason, any other code is a non-blocking error. Exit-0 stdout reaches only the debug log, so a warn-only hook prints a `systemMessage` JSON object.
 - Hook scripts start with `#!/usr/bin/env bash` and `set -euo pipefail`. Fake secrets in the hook tests are built from split strings so no file holds a literal token.
 - The command frontmatter field is `user-invocable`; `user_invocable` is not read and the validator rejects it.
