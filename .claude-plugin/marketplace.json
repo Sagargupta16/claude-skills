@@ -13,7 +13,7 @@
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
       "description": "Everyday dev commands -- commit, review, test, fix bugs, create PRs, check repo status, and inspect PR health. Agents: code-reviewer, debugger. Hook: auto-format. Commands use dynamic context injection for grounded, first-attempt responses.",
-      "version": "4.4.0",
+      "version": "4.4.1",
       "author": {
         "name": "Sagar Gupta"
       },

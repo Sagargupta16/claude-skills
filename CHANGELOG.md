@@ -7,6 +7,7 @@
 - **`secret-guard` reads everything a commit would take in, not only what is already staged.** A key passed when `git add` ran in the same command as the commit, when the commit named the file, and with `git commit -S -am`. It now also reads the files of a `git add` in front of the commit and those the commit names, follows `cd` and `git -C`, and understands quotes and paths with spaces. A key in a file that is not part of the commit does not block it. The block message names each file and the pattern, never the value.
 - **`no-force-push` sees a quoted branch name.** `git push --force origin "main"` passed.
 - **The five shell hooks also run for Claude Code's PowerShell tool.** They matched `Bash` only, so nothing checked a command on a Windows setup where Claude uses PowerShell.
+- **`auto-format` names Biome's npm package in full**, `@biomejs/biome`, when it runs it through `npx`. An installed Biome runs as before.
 - **The three `dev-rules` hooks are faster**: on Windows, 0.15 s instead of 0.6 s together for a command without `git`, and 0.4 s instead of 1.1 s for a clean commit. They share one reader, `hooks/lib/git-commands.sh`.
 - **Copilot CLI can install the 16 plugins.** `metadata.pluginRoot` is gone from `marketplace.json`: Claude Code ignores it for paths that start with `./`, and Copilot CLI put it in front of them and looked in `plugins/plugins/`.
 
