@@ -18,8 +18,8 @@ CI (`validate.yml`) runs these and skillcheck. After changing a hook's messages,
 ## Not visible in the code
 
 - `release.yml` runs after validation passes on `main`: when `v<metadata.version>` in `marketplace.json` has no release yet, it tags and publishes one with that version's CHANGELOG section. Bumping `metadata.version` is what releases.
-- A local plugin's `source` is the full path `./plugins/{name}`: `plugin install` and `plugin update` do not resolve `metadata.pluginRoot`.
-- Entries with `{"source": "github"}` are validated in their own repos; here only the entry's shape is checked. Their `version` is written by hand in `marketplace.json`.
+- A local plugin's `source` is the full path `./plugins/{name}`, and there is no `metadata.pluginRoot`: Claude Code ignores it for such a path, and with it Copilot CLI installs none of the 16 plugins.
+- Entries with `{"source": "github"}` are validated in their own repos; here only the entry's shape is checked. Their `version` is written by hand in `marketplace.json` and is only a label: no entry is pinned with `ref` or `sha`, so an install takes what that repo's `main` has.
 - Nothing checks that a plugin's `.claude-plugin/plugin.json` version matches its `marketplace.json` entry; change both.
 - `configs/settings.template.json` enables every plugin and `configs/recommended-plugins.md` tiers them: update them, and the README tables and install commands, when a plugin is added or removed.
 

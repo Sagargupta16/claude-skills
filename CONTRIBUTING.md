@@ -39,7 +39,7 @@ Contributions are welcome. Here's how to add or improve skills, agents, and hook
    ```
    Skills, commands, and agents are auto-discovered from their conventional directories. Hook **scripts** are not -- they only run if `hooks/hooks.json` registers them (see [Hook Format](#hook-format)).
 
-4. Add the plugin to `.claude-plugin/marketplace.json` with `source` as the full relative path (`./plugins/your-plugin`). A bare directory name breaks `plugin install` and `plugin update` because the CLI does not resolve `metadata.pluginRoot` -- see the 4.2.1 entry in [CHANGELOG.md](CHANGELOG.md). The validator accepts both forms for backwards compatibility, so it will not catch this for you.
+4. Add the plugin to `.claude-plugin/marketplace.json` with `source` as the full relative path (`./plugins/your-plugin`). A bare directory name breaks `plugin install` and `plugin update` -- see the 4.2.1 entry in [CHANGELOG.md](CHANGELOG.md). Do not add `metadata.pluginRoot`: Claude Code ignores it for a `./` path, and Copilot CLI puts it in front of the path and then looks in `plugins/plugins/`. The validator accepts both forms for backwards compatibility, so it will not catch this for you.
 
 5. Update the README.md plugin table
 

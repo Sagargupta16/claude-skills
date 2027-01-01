@@ -334,8 +334,6 @@ npx skills add Sagargupta16/claude-skills --skill debug-triage -a gemini-cli
 
 The skill lands in `.agents/skills/` of your project. Leave out `-a` and the [installer](https://github.com/vercel-labs/skills) asks which agents you use.
 
-Copilot CLI can add this marketplace too, but does not install the 16 plugins from it: it looks for them in `plugins/plugins/` (tested with 1.0.129). Use the command above there.
-
 </details>
 
 Which skills make sense without the rest of their plugin (from reading them, not from a test in every agent):
