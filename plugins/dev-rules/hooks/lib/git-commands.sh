@@ -16,11 +16,12 @@
 # Plain bash and one jq: every process costs 30 ms or more on Windows, and a
 # PreToolUse hook that hits its timeout lets the call through unchecked.
 
-UNKNOWN=$'\001'
+UNKNOWN=$'\002' # not \001 or \177: bash 3.2 uses those two inside its own strings
 NL=$'\n'
 DIR=.         # the folder the command is in, after each `cd`
 BEFORE=.      # the one before that, for popd
 LOST=0        # 1 once a folder could not be worked out
+MISSING=0     # 1 while the command is in a folder that is not there yet
 DIRS=()       # the folders to come back to at the end of each ( )
 
 read_call() {
@@ -103,7 +104,7 @@ parse() {
   local -a words=()
   local plain='^[^[:space:];&|()<>"'\''\$`#{},]+'
   local quote="'" single="^'([^']*)'"
-  local assign='^\$([A-Za-z_][A-Za-z0-9_]*)[[:blank:]]*=[[:blank:]]*'
+  local assign='^\$([A-Za-z_][A-Za-z0-9_]*)([^][:space:];&|()<>"'\''=,{}$`]*)[[:blank:]]*([+*/%?-]*)=[[:blank:]]*(["'\''$]?)'
   local both='^&>+' redirect='^[<>]+[&|]?'
   if [ "$TOOL" = PowerShell ]; then single="^'(([^']|'')*)'"; fi
 
@@ -166,9 +167,18 @@ parse() {
       '"') quoted ;;
       "\\" | '`') escape ;;
       '$')
-        if [ "$TOOL" = PowerShell ] && [ "$open" -eq 0 ] && [ ${#words[@]} -eq 0 ] && [[ "$rest" =~ $assign ]]; then
-          # `$dir = 'x'` in PowerShell is `dir=x` in Bash.
-          add "${BASH_REMATCH[1]}=" "${#BASH_REMATCH[0]}"
+        if [ "$TOOL" = PowerShell ] && [ ${#words[@]} -eq 0 ] && [[ "$word" == "" || "$word" == \[*\] ]] \
+          && [[ "$rest" =~ $assign ]]; then
+          if [ -n "${BASH_REMATCH[4]}" ] && [ -z "${BASH_REMATCH[2]}${BASH_REMATCH[3]}" ]; then
+            # `$dir = 'x'` in PowerShell is `dir=x` in Bash.
+            word=""
+            add "${BASH_REMATCH[1]}=" $((${#BASH_REMATCH[0]} - 1))
+          else
+            # `$out = git push`: a command of its own, and nobody knows its output.
+            printf -v "VAR_${BASH_REMATCH[1]}" '%s' "$UNKNOWN"
+            word="" open=0
+            take $((${#BASH_REMATCH[0]} - ${#BASH_REMATCH[4]}))
+          fi
         else
           expand
         fi
@@ -245,7 +255,7 @@ quoted() {
         add '"' 2
         ;;
       '"'*) take 1; return 0 ;;
-      '$'*) expand ;;
+      '$'*) expand 1 ;;
       '`'* | "\\"[\"\$\`\\]*) escape ;;
       *) add "\\" 1 ;; # any other character keeps its backslash in a string
     esac
@@ -270,7 +280,7 @@ escape() {
   esac
 }
 
-# A $ and what it stands for.
+# A $ and what it stands for. The argument says that it is inside a string.
 expand() {
   local name="" value=""
   local variable='^\$((env:)?[A-Za-z_][A-Za-z0-9_]*)' braced='^\$\{((env:)?[A-Za-z_][A-Za-z0-9_]*)\}'
@@ -289,11 +299,17 @@ expand() {
     esac
   elif [[ "$rest" =~ $braces ]]; then
     :
-  elif [ "$TOOL" = Bash ] && [[ "$rest" =~ $ansi ]]; then
+  elif [ "$TOOL" = Bash ] && [ $# -eq 0 ] && [[ "$rest" =~ $ansi ]]; then
     value="${BASH_REMATCH[1]}"
     if [[ "$value" == *\\* ]]; then value=""; fi
-  else
+  elif [[ "$rest" == '$'[0-9@*#?\$!-]* ]]; then
     add "$UNKNOWN" 2
+    return 0
+  elif [ "$TOOL" = Bash ] && [ $# -eq 0 ] && [[ "$rest" == '$"'* ]]; then
+    add "" 1 # $"..." is a string that gets translated
+    return 0
+  else
+    add '$' 1 # the end of a pattern, as in "\.py$"
     return 0
   fi
   add "${value:-$UNKNOWN}" "${#BASH_REMATCH[0]}"
@@ -338,6 +354,11 @@ run_words() {
   while [ $# -gt 0 ]; do
     if [[ "$1" =~ ^([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]]; then
       printf -v "VAR_${BASH_REMATCH[1]}" '%s' "${BASH_REMATCH[2]}"
+      if [ "$TOOL" = PowerShell ] && [ "$wrapped" -eq 0 ] && [ $# -gt 1 ]; then
+        # $files = 'a', 'b' is a list, and $x = 'a' + 'b' something to work out.
+        printf -v "VAR_${BASH_REMATCH[1]}" '%s' "$UNKNOWN"
+        return 0
+      fi
       shift
       continue
     fi
@@ -405,12 +426,15 @@ enter() {
   if [ -d "$to" ]; then
     BEFORE="$DIR"
     DIR="$to"
+    MISSING=0
+  else
+    MISSING=1
   fi
 }
 
 # Reads the options in front of the subcommand, then calls the handler.
 git_command() {
-  local outside="$DIR"
+  local outside="$DIR" missing="$MISSING"
   local -a repo=()
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -434,5 +458,5 @@ git_command() {
   GIT=(git -c core.fsmonitor=false -c diff.relative=false -C "$DIR")
   if [ ${#repo[@]} -gt 0 ]; then GIT+=("${repo[@]}"); fi
   if [ $# -gt 0 ]; then "$HANDLER" "$@"; fi
-  DIR="$outside"
+  DIR="$outside" MISSING="$missing"
 }

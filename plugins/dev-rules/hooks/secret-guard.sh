@@ -7,7 +7,8 @@
 # keys. That is the staged content, plus what the command itself puts into the
 # commit: files of a `git add` in front of it, every tracked modification with
 # -a / --all, and files named in the commit. The hook runs before the command, so
-# it cannot see a file that the same command writes.
+# it cannot see a file that the same command writes. Placeholders, such as
+# password = "${DB_PASSWORD}", pass.
 # Exits 2 to block the commit if secrets are found (exit 1 would not block).
 
 set -euo pipefail
@@ -36,12 +37,19 @@ PATTERNS=(
   'github_pat_[a-zA-Z0-9_]{22,}'        # GitHub fine-grained token
   'glpat-[a-zA-Z0-9-]{20}'              # GitLab personal access token
   'xox[bpors]-[a-zA-Z0-9-]+'            # Slack token
-  "password[[:space:]]*=[[:space:]]*[\"'][^\"']+"  # password = "..." or '...'
-  "secret[[:space:]]*=[[:space:]]*[\"'][^\"']+"    # secret = "..." or '...'
+  "password[[:space:]]*=[[:space:]]*[\"'][^\"']+[\"']?"  # password = "..." or '...'
+  "secret[[:space:]]*=[[:space:]]*[\"'][^\"']+[\"']?"    # secret = "..." or '...'
   'PRIVATE KEY-----'                     # Private key block
   'mongodb(\+srv)?://[^/[:space:]]+:[^/[:space:]]+@'  # MongoDB URI with creds
   'postgres(ql)?://[^/[:space:]]+:[^/[:space:]]+@'    # Postgres URI with creds
 )
+
+# What may stand where a password would: a variable, or a word that says itself
+# that it is none. Always compared with the whole value, never with a part of it.
+VARIABLE='\$\{(env:)?[A-Za-z_][][A-Za-z0-9_.]*(:[-?])?\}|\$[A-Z_][A-Z0-9_]*|\$?\{\{[][[:space:]A-Za-z0-9_.]+\}\}'
+WORD='postgres|password|PASSWORD|passwd|pass|changeme|CHANGEME|change-me|example|placeholder|<[A-Za-z][A-Za-z_ -]*>|your[-_][a-z_-]+|x{3,}|X{3,}|\*{3,}'
+EXAMPLE_URI="^[a-z+]+://([^:@\$]+|$VARIABLE):($VARIABLE|$WORD)@\$"
+EXAMPLE_VALUE="^($VARIABLE|$WORD)\$"
 
 # Sets WIDE to the same pattern for UTF-16, which Out-File writes in Windows
 # PowerShell: there a NUL byte follows every character.
@@ -74,34 +82,82 @@ ADDED=""    # the same for files of a `git add` that no commit has taken yet
 TAKEN=""    # files the command stages again, so their staged copy is replaced
 FILES=()    # files to look at, as paths from the top of the repository
 LINES=""    # what scan found in them
+NEW_TOP=""  # the folder of a repository that the command itself creates
+NEW_GIT=""  # an empty one that stands in for it
+NO_REPO=0   # 1 once there was no repository to look at
+
+# Whether the text that a pattern matched is a placeholder.
+placeholder() {
+  local value quote
+  case "$1" in
+    AKIA*) [[ "$1" == *EXAMPLE ]] ;; # the keys in the AWS documentation
+    *://*) [[ "$1" =~ $EXAMPLE_URI ]] ;;
+    *[\"\']*)
+      value="${1#*[\"\']}"
+      quote="${1:${#1}-${#value}-1:1}"
+      [[ "$value" == *"$quote" && "${value%?}" =~ $EXAMPLE_VALUE ]]
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+# Adds a line to LINES for each pattern that finds a secret in TEXT.
+judge() {
+  local label="$1" file="$2" text="$3" i line known=0
+  for i in "${!PATTERNS[@]}"; do
+    [[ "$text" =~ ${PATTERNS[i]} ]] || continue
+    known=1
+    if placeholder "${BASH_REMATCH[0]}"; then continue; fi
+    line="  $file ($label) matches: ${PATTERNS[i]}$NL"
+    [[ "$LINES" == *"$line"* ]] || LINES+="$line"
+  done
+  # git grep matched it, but bash cannot read it, such as Latin-1 in a UTF-8 shell.
+  [ "$known" -eq 1 ] || LINES+="  $file ($label) matches a secret pattern$NL"
+}
 
 # scan LABEL OPTION...: looks for the patterns in FILES and writes LINES. The
 # options tell git grep which copy to read: --cached is the staged one.
-# One git grep reads many files, and a second pass names the pattern only when
-# the first one found something, so a big commit stays well inside the timeout.
+# One git grep reads many files, and a second pass reads the matches only when the
+# first one found something, so a big commit stays well inside the timeout.
 scan() {
-  local label="$1" file i size=0 left=${#FILES[@]}
+  local label="$1" file="" text="" last="" part size=0 left=${#FILES[@]}
   local -a grep batch=() hits=()
   shift
-  grep=("${GIT[@]}" grep -lzaE --full-name --no-color --no-recurse-submodules "$@")
+  grep=("${GIT[@]}" grep -zaE --full-name --no-color --no-line-number --no-column --no-heading \
+    --no-recurse-submodules "$@")
   LINES=""
   [ "$left" -gt 0 ] || return 0
-  for file in "${FILES[@]}"; do
-    batch+=(":(top,literal)$file")
-    size=$((size + ${#file} + 20))
+  for part in "${FILES[@]}"; do
+    batch+=(":(top,literal)$part")
+    size=$((size + ${#part} + 20))
     left=$((left - 1))
     # A command line holds 32,767 characters on Windows.
     [ "$size" -gt 20000 ] || [ "$left" -eq 0 ] || continue
-    while IFS= read -r -d '' file; do
-      hits+=(":(top,literal)$file")
-    done < <("${grep[@]}" "${ANY_PATTERN[@]}" -- "${batch[@]}" 2>/dev/null)
+    while IFS= read -r -d '' part; do
+      hits+=(":(top,literal)$part")
+    done < <("${grep[@]}" -l "${ANY_PATTERN[@]}" -- "${batch[@]}" 2>/dev/null)
     batch=() size=0
-  done
-  [ ${#hits[@]} -gt 0 ] || return 0
-  for i in "${!PATTERNS[@]}"; do
-    while IFS= read -r -d '' file; do
-      LINES+="  $file ($label) matches: ${PATTERNS[i]}$NL"
-    done < <("${grep[@]}" -e "${PATTERNS[i]}" -e "${WIDE_PATTERNS[i]}" -- "${hits[@]:0:100}" 2>/dev/null)
+    [ ${#hits[@]} -gt 0 ] || continue
+
+    # The brackets keep git from searching the rest of the file for every pattern
+    # after each match, which takes half a minute for 10,000 of them.
+    # Each match is FILE, a NUL, the text and a newline. UTF-16 text has NULs of
+    # its own, and only the newline ends it.
+    file="" text="" last=""
+    while IFS= read -r -d '' part || [ -n "$part" ]; do
+      if [ -z "$file" ]; then
+        file="$part"
+      elif [[ "$part" == *"$NL"* ]]; then
+        text+="${part%%"$NL"*}"
+        if [ "$file$NL$text" != "$last" ]; then judge "$label" "$file" "$text"; fi
+        last="$file$NL$text" text="" file="${part#*"$NL"}"
+      else
+        text+="$part"
+      fi
+    done < <("${grep[@]}" -o \( "${ANY_PATTERN[@]}" \) -- "${hits[@]}" 2>/dev/null)
+    # A git too old for -o (before 2.19) names no match, so the files themselves count.
+    if [ -z "$last" ]; then LINES+="  ${#hits[@]} file(s) ($label) match a secret pattern$NL"; fi
+    hits=()
   done
 }
 
@@ -117,10 +173,38 @@ list_files() {
 }
 
 on_git() {
+  if [ -n "$NEW_TOP" ] && [[ "$(cd "$DIR" && pwd -P)/" == "${NEW_TOP%/}/"* ]]; then
+    GIT+=("--git-dir=$NEW_GIT/.git" "--work-tree=$NEW_TOP")
+  fi
   case "$1" in
+    init) on_init "${@:2}" ;;
     add | stage) on_add "${@:2}" ;;
     commit) on_commit "${@:2}" ;;
   esac
+}
+
+# After a `git init` the files belong to a repository that is not there yet. An
+# empty one outside the folder answers for it, so that nothing is created here.
+on_init() {
+  local top="$DIR"
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --bare) return 0 ;;
+      -b | --initial-branch | --separate-git-dir | --object-format | --ref-format) shift ;;
+      -*) ;;
+      /* | [A-Za-z]:*) top="$1" ;;
+      *) top="$DIR/$1" ;;
+    esac
+    [ $# -eq 0 ] || shift
+  done
+  if [ "$MISSING" -eq 1 ] || [ ! -d "$top" ]; then
+    NO_REPO=1
+  elif [ ! -e "$top/.git" ] && [ -z "$NEW_GIT" ]; then
+    if NEW_GIT=$(mktemp -d); then
+      trap 'rm -rf "$NEW_GIT"' EXIT
+      if git init -q --template= "$NEW_GIT" &>/dev/null; then NEW_TOP=$(cd "$top" && pwd -P); fi
+    fi
+  fi
 }
 
 # A `git add` stages its files after this hook has run, so read them now.
@@ -218,6 +302,9 @@ on_commit() {
   while IFS= read -r -d '' file; do
     [[ "$TAKEN" == *"/$DIR//$file//"* ]] || FILES+=("$file")
   done < <("${GIT[@]}" diff --cached -z --name-only --diff-filter=d ${only[@]+"${only[@]}"} 2>/dev/null)
+  if [ ${#FILES[@]} -eq 0 ] && [ -z "$TAKEN" ] && ! "${GIT[@]}" rev-parse --git-dir &>/dev/null; then
+    NO_REPO=1
+  fi
   scan "staged" --cached
   FOUND+="$LINES"
 }
@@ -238,6 +325,8 @@ fi
 
 if [ "$COMMITS" -gt 0 ] && [ "$LOST" -eq 1 ]; then
   printf '%s\n' '{"systemMessage":"secret-guard: this command changes to a folder that is only known when it runs, so its commit may not have been checked. Write the folder out to have it checked."}'
+elif [ "$COMMITS" -gt 0 ] && [ "$NO_REPO" -eq 1 ]; then
+  printf '%s\n' '{"systemMessage":"secret-guard: there is no repository yet in the folder of this commit, so the commit was not checked. Create the repository and its files in a command of their own to have it checked."}'
 fi
 
 exit 0

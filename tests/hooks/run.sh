@@ -254,6 +254,26 @@ clean_case styles.css ".task-list-item-checkbox { margin: 0 }" "CSS class contai
 clean_case db.py "URL = 'postgres://localhost/app'" "postgres URI without credentials"
 clean_case settings.py "$(printf 'pass''word = os.environ["DB_PASSWORD"]')" "password read from the environment"
 
+# Ordinary commits full of placeholders. Each value is judged on its own: a real
+# one still blocks, also on a line that says "example" and "localhost".
+PG="postgres""://"
+AWS_EXAMPLE="AK""IAIOSFODNN7EXAMPLE"
+placeholders() {
+  printf '%s\n' "DATABASE_URL=${PG}postgres:postgres@localhost:5432/app" \
+    "url: ${PG}\${USER}:\${PASS}@host/db" "url: ${PG}app:\$DB_PASSWORD@host/db" \
+    "pass""word = \"\${var.db_password}\"" "pass""word = 'changeme'" \
+    "sec""ret = \"\${{ secrets.TOKEN }}\"" "key = $AWS_EXAMPLE"
+  return 0
+}
+clean_case example.env "$(placeholders)" "placeholders only"
+secret_case example.env "$(placeholders; echo "KEY=$FAKE_AWS")" "a real key among placeholders"
+secret_case one-line.env "$AWS_EXAMPLE, example for localhost: $FAKE_AWS" "a real key on the line of an example"
+secret_case user.env "url: $PG$FAKE_AWS:\${PASS}@localhost/db" "a key as the user in front of a placeholder"
+secret_case host.env "url: ${PG}app:s3cret@localhost/example" "a real password for localhost"
+secret_case default.sh "pass""word = \"\${PASS:-hunter2}\"" "a variable with a real default"
+secret_case quote.sh "pass""word = \"example'hunter2\"" "a placeholder word in front of a quote"
+secret_case part.sh "pass""word = \"example-hunter2\"" "a placeholder word inside a real value"
+
 # What the command itself puts into the commit. Nothing is staged when the hook
 # runs: leak.py and "my keys.txt" are new, tracked.txt is changed, clean.txt is
 # new and harmless, sub/ has a leak of its own and ignored.txt is in .gitignore.
@@ -309,6 +329,8 @@ guard_case allow 'git commit -m x; git add leak.py'
 guard_case allow 'git add leak.py; git status'
 guard_case allow $'git add clean.txt; git commit -m "$(cat <<\'EOF\'\nfeat: say "git add ." once; it\'s\ngit add .\ngit commit -am x\nEOF\n)"'
 guard_case block $'echo "1 << EOF"\ngit add leak.py\ngit commit -m x' "$BY_ADD"
+guard_case block 'git diff --cached --name-only | grep -E "\.py$"; git add leak.py; git commit -m "feat: x"' "$BY_ADD"
+guard_case block "git log | grep -E \"'x$'\"; git commit -am 'x'" "unstaged, staged by -a"
 guard_case warn 'cd "$SOMEWHERE"; git commit -m x' "may not have been checked"
 guard_case warn 'git -C //host.invalid/share commit -m x' "may not have been checked"
 
@@ -319,6 +341,10 @@ ps_case block $'git add `\n  leak.py\n& git commit -m @\'\nfeat: x\n\'@' "$BY_AD
 ps_case block '$repo = "..\two words"; git -C $repo commit -a -m x' "unstaged, staged by -a"
 ps_case block $'git commit --allow-empty -m "me @"\ngit commit -am x' "unstaged, staged by -a"
 ps_case block 'git commit -am "fix: tweak"' "unstaged, staged by -a"
+ps_case block '$out = git commit -am "x"' "unstaged, staged by -a"
+ps_case block "\$files = @('leak.py'); git add \$files; git commit -m x" "$BY_ADD"
+ps_case block "\$files = 'clean.txt', 'leak.py'; git add \$files; git commit -m x" "$BY_ADD"
+ps_case allow "\$file = 'clean.txt'; \$out = git add \$file; git commit -m x"
 ps_case allow 'git add .\clean.txt; git commit -m "feat: git add ."'
 ps_case allow "Write-Output 'git commit -am x'"
 
@@ -332,6 +358,22 @@ guard_case block 'git commit -i tracked.txt -m x' "leak.py (staged)"
 printf 'clean\n' >"$REPO/leak.py"
 guard_case allow 'git add leak.py; git commit -m x'
 guard_case block 'git commit -m x; git add leak.py' "leak.py (staged)"
+
+# A repository that the command itself creates.
+mkdir -p "$WORK/plain/sub"
+REPO="$WORK/plain"
+printf '%s\n' "$LEAK" | tee "$REPO/leak.py" >"$REPO/sub/deep.py"
+printf 'clean\n' >"$REPO/clean.txt"
+guard_case block 'git init; git add .; git commit -m "init"' "$BY_ADD"
+guard_case block 'git init -b main sub; cd sub; git add -A; git commit -m "init"' "deep.py (added by this command)"
+ps_case block 'git init; git add .; git commit -m "init"' "$BY_ADD"
+guard_case allow 'git init -q; git add clean.txt; git commit -m "init"'
+guard_case warn 'mkdir new; cd new; git init; git add .; git commit -m "init"' "was not checked"
+guard_case warn 'git commit -m x' "was not checked"
+if [[ -e "$REPO/.git" ]]; then
+  FAIL=$((FAIL + 1))
+  echo "FAIL  secret-guard: it created a repository"
+fi
 
 # A file name is data, also when it looks like a command.
 new_repo injection
@@ -399,8 +441,15 @@ push_case block "GIT_TRACE=0 git push --force origin main" "$FORCE_MAIN"
 push_case block $'git push --force origin main\r\necho done' "$FORCE_MAIN"
 push_case block $'git push --force origin \\\nmain' "$FORCE_MAIN"
 push_case allow 'git commit -m "note; git push -f origin main"'
+push_case block 'git log | grep -v "^$"; git push --force origin main' "$FORCE_MAIN"
+push_case block 'echo $; git push --force origin main' "$FORCE_MAIN"
+push_case block 'git push --force origin $"main"' "$FORCE_MAIN"
 check "$HOOK_PUSH" block "PowerShell: git push --force" \
   "$(payload_bash PreToolUse $'git status\ngit push `\n  --force origin main' PowerShell)" "$FORCE_MAIN"
+for assigned in '$out = git push --force origin main 2>&1' '$null = & git push --force origin main' \
+  '[string]$env:OUT = git push --force origin main' '$out += git push --force origin main'; do
+  check "$HOOK_PUSH" block "PowerShell: $assigned" "$(payload_bash PreToolUse "$assigned" PowerShell)" "$FORCE_MAIN"
+done
 check "$HOOK_PUSH" allow "PowerShell: git push --force to a feature branch" \
   "$(payload_bash PreToolUse "git push --force origin 'feat/x'" PowerShell)"
 

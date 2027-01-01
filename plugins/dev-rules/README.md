@@ -18,13 +18,13 @@ Registered in [`hooks/hooks.json`](hooks/hooks.json). All three match the `Bash`
 
 | Hook | Event / matcher | Description |
 |------|-----------------|-------------|
-| `secret-guard` | PreToolUse / `Bash\|PowerShell`, on `git commit` | Blocks the commit (exit 2) when a secret pattern appears in what it would take in: the staged content, the files of a `git add` earlier in the same command, tracked changes with `-a` / `-am`, and files named in the commit. Names each file and the pattern, never the value |
+| `secret-guard` | PreToolUse / `Bash\|PowerShell`, on `git commit` | Blocks the commit (exit 2) when a secret pattern appears in what it would take in: the staged content, the files of a `git add` earlier in the same command, tracked changes with `-a` / `-am`, and files named in the commit. Lets placeholders such as `password = "${DB_PASSWORD}"` pass. Names each file and the pattern, never the value |
 | `no-force-push` | PreToolUse / `Bash\|PowerShell`, on `git push` | Blocks (exit 2) a force push aimed at main, master, production, or release. Reads the refspec, so a target named on the command line counts, `HEAD` means the checked-out branch, `+branch` and `-fu` count as a force, and `--force` at a feature branch does not |
 | `branch-guard` | PreToolUse / `Bash\|PowerShell`, on `git commit` | Warns when committing directly to main or master. Never blocks |
 
 These hooks need `jq` on your PATH to read the tool call. Without it the two guards say so and stand down rather than blocking.
 
-A hook runs before the command does, so `secret-guard` cannot see a file that the same command writes (`echo ... > config.py; git add config.py; git commit`). When a folder is only known once the command runs (`cd "$SOMEWHERE"`), it says that the commit may not have been checked.
+A hook runs before the command does, so `secret-guard` cannot see a file that the same command writes (`echo ... > config.py; git add config.py; git commit`). When a folder is only known once the command runs (`cd "$SOMEWHERE"`), or there is no repository to read yet, it says that the commit may not have been checked.
 
 ## What It Covers
 
